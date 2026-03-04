@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MotoBook – Contact Us</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ====== NAVBAR ====== -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-brand">
+        <span class="brand-icon">🏍️</span>
+        <span class="brand-text">MotoBook</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html" data-page="home">Home</a></li>
+        <li><a href="fleet.html" data-page="fleet">Our Fleet</a></li>
+        <li><a href="booking.html" data-page="booking">Book Now</a></li>
+        <li><a href="contact.html" data-page="contact">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="#" class="btn-ghost" onclick="openSignIn();return false;">Sign In</a>
+        <a href="#" class="btn-primary btn-sm" onclick="openGetStarted();return false;">Get Started</a>
+      </div>
+      <button class="nav-hamburger" id="navHamburger" onclick="toggleMobileNav()" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="mobile-nav" id="mobileNav">
+      <ul class="mobile-nav-links">
+        <li><a href="index.html">🏠 Home</a></li>
+        <li><a href="fleet.html">🏍️ Our Fleet</a></li>
+        <li><a href="booking.html">📅 Book Now</a></li>
+        <li><a href="contact.html">📞 Contact</a></li>
+      </ul>
+      <div class="mobile-nav-actions">
+        <a href="#" class="mobile-nav-signin" onclick="openSignIn();closeMobileNav();return false;">Sign In</a>
+        <a href="#" class="btn-primary btn-sm" onclick="openGetStarted();closeMobileNav();return false;">Get Started</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ====== PAGE HERO ====== -->
+  <section class="page-hero">
+    <div class="page-hero-content">
+      <div class="section-tag">Get In Touch</div>
+      <h1>We're Here<br/><span class="hero-title-accent">For You</span></h1>
+      <p>Have a question, feedback, or need help with a booking? Our team responds within 1 hour.</p>
+    </div>
+  </section>
+
+  <!-- ====== CONTACT INFO CARDS ====== -->
+  <section class="section">
+    <div class="contact-grid contact-grid-4">
+      <div class="contact-card">
+        <div class="contact-icon">📍</div>
+        <h4>Address</h4>
+        <p>123 Ride Street<br/>Motor City, MC 45678</p>
+      </div>
+      <div class="contact-card">
+        <div class="contact-icon">📞</div>
+        <h4>Phone</h4>
+        <p>+1 (555) 123-4567<br/>Mon–Sat, 8am–8pm</p>
+      </div>
+      <div class="contact-card">
+        <div class="contact-icon">✉️</div>
+        <h4>Email</h4>
+        <p>hello@motobook.com<br/>Reply within 1 hour</p>
+      </div>
+      <div class="contact-card">
+        <div class="contact-icon">💬</div>
+        <h4>Live Chat</h4>
+        <p>Available 24/7 on<br/>our app & website</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== CONTACT FORM + MAP ====== -->
+  <section class="section section-alt contact-main-section">
+    <div class="contact-page-layout">
+
+      <!-- CONTACT FORM -->
+      <div class="contact-form-col">
+        <div class="section-header" style="text-align:left; margin-bottom:2rem;">
+          <div class="section-tag">Send a Message</div>
+          <h2 class="section-title" style="text-align:left;">Drop Us a Line</h2>
+          <p class="section-sub" style="text-align:left;">We'll get back to you as soon as possible.</p>
+        </div>
+
+        <form class="booking-form contact-form" id="contactForm" onsubmit="submitContact(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="cName">Your Name</label>
+              <input type="text" id="cName" placeholder="John Smith" required />
+            </div>
+            <div class="form-group">
+              <label for="cEmail">Email Address</label>
+              <input type="email" id="cEmail" placeholder="john@example.com" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="cSubject">Subject</label>
+            <select id="cSubject" required>
+              <option value="" disabled selected>-- Select a topic --</option>
+              <option>Booking Enquiry</option>
+              <option>Bike Availability</option>
+              <option>Pricing & Plans</option>
+              <option>Cancellation / Refund</option>
+              <option>Safety & Insurance</option>
+              <option>Partner With Us</option>
+              <option>General Feedback</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="cMessage">Message</label>
+            <textarea id="cMessage" rows="6" placeholder="How can we help you?" required></textarea>
+          </div>
+          <button type="submit" class="btn-primary btn-full">Send Message →</button>
+          <p class="form-note">We typically respond within 1 hour during business hours.</p>
+        </form>
+      </div>
+
+      <!-- MAP + EXTRA INFO -->
+      <div class="contact-info-col">
+        <div class="section-header" style="text-align:left; margin-bottom:2rem;">
+          <div class="section-tag">Our Locations</div>
+          <h2 class="section-title" style="text-align:left;">Find Us Near You</h2>
+          <p class="section-sub" style="text-align:left;">Pick up your bike from any of our 4 convenient locations.</p>
+        </div>
+
+        <div class="location-cards">
+          <div class="location-card">
+            <div class="location-icon">🏢</div>
+            <div>
+              <strong>Downtown Depot</strong>
+              <p>12 Central Ave, Motor City</p>
+              <span class="location-hours">Mon–Sun · 7am–9pm</span>
+            </div>
+          </div>
+          <div class="location-card">
+            <div class="location-icon">✈️</div>
+            <div>
+              <strong>Airport Branch</strong>
+              <p>Terminal 2, MC International Airport</p>
+              <span class="location-hours">24/7 · Always Open</span>
+            </div>
+          </div>
+          <div class="location-card">
+            <div class="location-icon">🚉</div>
+            <div>
+              <strong>North Station</strong>
+              <p>88 North Blvd, Motor City</p>
+              <span class="location-hours">Mon–Sat · 8am–8pm</span>
+            </div>
+          </div>
+          <div class="location-card">
+            <div class="location-icon">🛣️</div>
+            <div>
+              <strong>South Hub</strong>
+              <p>45 Highway Road, Motor City</p>
+              <span class="location-hours">Mon–Sun · 8am–7pm</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Map placeholder -->
+        <div class="map-placeholder">
+          <span class="map-icon">🗺️</span>
+          <p>Interactive map coming soon</p>
+          <small>Use the location addresses above for navigation</small>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ====== CONTACT MODAL ====== -->
+  <div class="modal-overlay" id="contactModalOverlay" style="display:none;">
+    <div class="modal">
+      <div class="modal-icon">📬</div>
+      <h2>Message Sent!</h2>
+      <p>Thanks for reaching out. Our team will get back to you within 1 hour.</p>
+      <p class="modal-sub">In the meantime, feel free to browse our fleet or book a ride.</p>
+      <div style="display:flex;gap:0.75rem;justify-content:center;flex-wrap:wrap;margin-top:1.5rem;">
+        <a href="fleet.html" class="btn-outline">View Fleet</a>
+        <a href="booking.html" class="btn-primary">Book a Ride</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== FOOTER ====== -->
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-logo">🏍️ MotoBook</div>
+        <p>The smarter way to connect riders and passengers. Safe, fast, and always available.</p>
+        <div class="footer-social">
+          <a href="#">🐦</a>
+          <a href="#">📘</a>
+          <a href="#">📸</a>
+          <a href="#">▶️</a>
+        </div>
+      </div>
+      <div class="footer-links-group">
+        <h5>Company</h5>
+        <ul>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Press</a></li>
+          <li><a href="#">Blog</a></li>
+        </ul>
+      </div>
+      <div class="footer-links-group">
+        <h5>Navigate</h5>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="fleet.html">Our Fleet</a></li>
+          <li><a href="booking.html">Book a Ride</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+      </div>
+      <div class="footer-links-group">
+        <h5>Support</h5>
+        <ul>
+          <li><a href="#">Help Center</a></li>
+          <li><a href="#">Safety</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 MotoBook Inc. All rights reserved. Ride responsibly.</p>
+      <p>Made with ❤️ for the riding community by David Macharia .</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>setActiveNav('contact');</script>
+</body>
+</html>

@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MotoBook – Our Fleet</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ====== NAVBAR ====== -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-brand">
+        <span class="brand-icon">🏍️</span>
+        <span class="brand-text">MotoBook</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html" data-page="home">Home</a></li>
+        <li><a href="fleet.html" data-page="fleet">Our Fleet</a></li>
+        <li><a href="booking.html" data-page="booking">Book Now</a></li>
+        <li><a href="contact.html" data-page="contact">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="#" class="btn-ghost" onclick="openSignIn();return false;">Sign In</a>
+        <a href="#" class="btn-primary btn-sm" onclick="openGetStarted();return false;">Get Started</a>
+      </div>
+      <button class="nav-hamburger" id="navHamburger" onclick="toggleMobileNav()" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="mobile-nav" id="mobileNav">
+      <ul class="mobile-nav-links">
+        <li><a href="index.html">🏠 Home</a></li>
+        <li><a href="fleet.html">🏍️ Our Fleet</a></li>
+        <li><a href="booking.html">📅 Book Now</a></li>
+        <li><a href="contact.html">📞 Contact</a></li>
+      </ul>
+      <div class="mobile-nav-actions">
+        <a href="#" class="mobile-nav-signin" onclick="openSignIn();closeMobileNav();return false;">Sign In</a>
+        <a href="#" class="btn-primary btn-sm" onclick="openGetStarted();closeMobileNav();return false;">Get Started</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ====== PAGE HERO ====== -->
+  <section class="page-hero">
+    <div class="page-hero-content">
+      <div class="section-tag">Our Fleet</div>
+      <h1>Choose Your<br/><span class="hero-title-accent">Perfect Ride</span></h1>
+      <p>From city commuters to adventure tourers — every bike is inspected, insured, and ready to roll.</p>
+    </div>
+  </section>
+
+  <!-- ====== FILTER BAR ====== -->
+  <div class="filter-bar">
+    <button class="filter-btn active" onclick="filterBikes('all')">All Bikes</button>
+    <button class="filter-btn" onclick="filterBikes('Beginner')">Beginner</button>
+    <button class="filter-btn" onclick="filterBikes('Intermediate')">Intermediate</button>
+    <button class="filter-btn" onclick="filterBikes('Advanced')">Advanced</button>
+    <button class="filter-btn" onclick="filterBikes('Adventure')">Adventure</button>
+    <button class="filter-btn" onclick="filterBikes('Cruiser')">Cruiser</button>
+  </div>
+
+  <!-- ====== FLEET GRID ====== -->
+  <section class="section fleet-section">
+    <div class="bikes-grid" id="bikeGrid">
+
+      <div class="bike-card" data-bike="Honda CB500F" data-price="45" data-category="Beginner">
+        <div class="bike-img bike-img-1">
+          <span class="bike-badge-overlay">Most Popular</span>
+        </div>
+        <div class="bike-info">
+          <div class="bike-tags">
+            <span class="tag">Naked Sport</span>
+            <span class="tag">Beginner</span>
+          </div>
+          <h3>Honda CB500F</h3>
+          <p>471cc · Smooth power delivery, perfect for city and highway riding. Great for new riders and daily commuters.</p>
+          <ul class="bike-specs">
+            <li><span>Engine</span><span>471cc Parallel Twin</span></li>
+            <li><span>Power</span><span>47.6 hp</span></li>
+            <li><span>Weight</span><span>192 kg</span></li>
+          </ul>
+          <div class="bike-meta">
+            <span class="badge-avail">● Available</span>
+            <span class="price">$45 <small>/ day</small></span>
+          </div>
+          <button class="btn-select" onclick="goBook('Honda CB500F', 45)">Book This Bike →</button>
+        </div>
+      </div>
+
+      <div class="bike-card" data-bike="Yamaha MT-07" data-price="70" data-category="Intermediate">
+        <div class="bike-img bike-img-2"></div>
+        <div class="bike-info">
+          <div class="bike-tags">
+            <span class="tag">Hyper Naked</span>
+            <span class="tag">Intermediate</span>
+          </div>
+          <h3>Yamaha MT-07</h3>
+          <p>689cc · Aggressive styling with a thrilling torque experience. Born to dominate urban streets.</p>
+          <ul class="bike-specs">
+            <li><span>Engine</span><span>689cc CP2</span></li>
+            <li><span>Power</span><span>73.4 hp</span></li>
+            <li><span>Weight</span><span>184 kg</span></li>
+          </ul>
+          <div class="bike-meta">
+            <span class="badge-avail">● Available</span>
+            <span class="price">$70 <small>/ day</small></span>
+          </div>
+          <button class="btn-select" onclick="goBook('Yamaha MT-07', 70)">Book This Bike →</button>
+        </div>
+      </div>
+
+      <div class="bike-card" data-bike="Kawasaki Z900" data-price="90" data-category="Advanced">
+        <div class="bike-img bike-img-3"></div>
+        <div class="bike-info">
+          <div class="bike-tags">
+            <span class="tag">Super Naked</span>
+            <span class="tag">Advanced</span>
+          </div>
+          <h3>Kawasaki Z900</h3>
+          <p>948cc · High-performance street machine for the experienced rider who demands raw power.</p>
+          <ul class="bike-specs">
+            <li><span>Engine</span><span>948cc Inline-4</span></li>
+            <li><span>Power</span><span>123 hp</span></li>
+            <li><span>Weight</span><span>193 kg</span></li>
+          </ul>
+          <div class="bike-meta">
+            <span class="badge-avail">● Available</span>
+            <span class="price">$90 <small>/ day</small></span>
+          </div>
+          <button class="btn-select" onclick="goBook('Kawasaki Z900', 90)">Book This Bike →</button>
+        </div>
+      </div>
+
+      <div class="bike-card" data-bike="BMW R1250GS" data-price="120" data-category="Adventure">
+        <div class="bike-img bike-img-4">
+          <span class="bike-badge-overlay" style="background:rgba(168,85,247,0.85)">Premium</span>
+        </div>
+        <div class="bike-info">
+          <div class="bike-tags">
+            <span class="tag">Adventure</span>
+            <span class="tag">All Terrain</span>
+          </div>
+          <h3>BMW R1250GS</h3>
+          <p>1254cc · The ultimate adventure tourer. Conquer any terrain from city roads to mountain trails.</p>
+          <ul class="bike-specs">
+            <li><span>Engine</span><span>1254cc Boxer</span></li>
+            <li><span>Power</span><span>136 hp</span></li>
+            <li><span>Weight</span><span>249 kg</span></li>
+          </ul>
+          <div class="bike-meta">
+            <span class="badge-avail">● Available</span>
+            <span class="price">$120 <small>/ day</small></span>
+          </div>
+          <button class="btn-select" onclick="goBook('BMW R1250GS', 120)">Book This Bike →</button>
+        </div>
+      </div>
+
+      <div class="bike-card bike-card-unavail" data-bike="Ducati Monster 937" data-price="110" data-category="Advanced">
+        <div class="bike-img bike-img-5"></div>
+        <div class="bike-info">
+          <div class="bike-tags">
+            <span class="tag">Naked</span>
+            <span class="tag">Advanced</span>
+          </div>
+          <h3>Ducati Monster 937</h3>
+          <p>937cc · Iconic Italian design with razor-sharp handling and breath-taking performance.</p>
+          <ul class="bike-specs">
+            <li><span>Engine</span><span>937cc L-Twin</span></li>
+            <li><span>Power</span><span>111 hp</span></li>
+            <li><span>Weight</span><span>188 kg</span></li>
+          </ul>
+          <div class="bike-meta">
+            <span class="badge-busy">● Currently Booked</span>
+            <span class="price">$110 <small>/ day</small></span>
+          </div>
+          <button class="btn-select btn-disabled" disabled>Currently Unavailable</button>
+        </div>
+      </div>
+
+      <div class="bike-card" data-bike="Royal Enfield Meteor 350" data-price="35" data-category="Beginner">
+        <div class="bike-img bike-img-6">
+          <span class="bike-badge-overlay" style="background:rgba(245,158,11,0.85)">Best Value</span>
+        </div>
+        <div class="bike-info">
+          <div class="bike-tags">
+            <span class="tag">Cruiser</span>
+            <span class="tag">Beginner</span>
+          </div>
+          <h3>Royal Enfield Meteor 350</h3>
+          <p>349cc · Timeless cruiser style built for relaxed, comfortable long-distance touring.</p>
+          <ul class="bike-specs">
+            <li><span>Engine</span><span>349cc Single</span></li>
+            <li><span>Power</span><span>20.2 hp</span></li>
+            <li><span>Weight</span><span>191 kg</span></li>
+          </ul>
+          <div class="bike-meta">
+            <span class="badge-avail">● Available</span>
+            <span class="price">$35 <small>/ day</small></span>
+          </div>
+          <button class="btn-select" onclick="goBook('Royal Enfield Meteor 350', 35)">Book This Bike →</button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ====== FLEET INFO STRIP ====== -->
+  <div class="fleet-info-strip">
+    <div class="fleet-info-item">
+      <span>🛡️</span>
+      <p>All bikes fully insured</p>
+    </div>
+    <div class="fleet-info-item">
+      <span>🔧</span>
+      <p>Professionally maintained</p>
+    </div>
+    <div class="fleet-info-item">
+      <span>📍</span>
+      <p>Pick up at 4 locations</p>
+    </div>
+    <div class="fleet-info-item">
+      <span>⭐</span>
+      <p>Top-rated by riders</p>
+    </div>
+  </div>
+
+  <!-- ====== FOOTER ====== -->
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-logo">🏍️ MotoBook</div>
+        <p>The smarter way to connect riders and passengers. Safe, fast, and always available.</p>
+        <div class="footer-social">
+          <a href="#">🐦</a>
+          <a href="#">📘</a>
+          <a href="#">📸</a>
+          <a href="#">▶️</a>
+        </div>
+      </div>
+      <div class="footer-links-group">
+        <h5>Company</h5>
+        <ul>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Press</a></li>
+          <li><a href="#">Blog</a></li>
+        </ul>
+      </div>
+      <div class="footer-links-group">
+        <h5>Navigate</h5>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="fleet.html">Our Fleet</a></li>
+          <li><a href="booking.html">Book a Ride</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+      </div>
+      <div class="footer-links-group">
+        <h5>Support</h5>
+        <ul>
+          <li><a href="#">Help Center</a></li>
+          <li><a href="#">Safety</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 MotoBook Inc. All rights reserved. Ride responsibly.</p>
+      <p>Made with ❤️ for the riding community by David Macharia .</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>setActiveNav('fleet');</script>
+</body>
+</html>

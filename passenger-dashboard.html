@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MotoBook – Passenger Dashboard</title>
+  <link rel="stylesheet" href="dashboard.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ===== SIDEBAR ===== -->
+  <aside class="db-sidebar" id="dbSidebar">
+    <div class="db-sidebar-logo">
+      <span class="logo-icon">🏍️</span>
+      <span class="logo-text">MotoBook</span>
+      <span class="logo-badge">Passenger</span>
+    </div>
+
+    <div class="db-user-card">
+      <div class="db-user-avatar" id="sidebarAvatar">?</div>
+      <div class="db-user-info">
+        <div class="db-user-name" id="sidebarName">Loading…</div>
+        <div class="db-user-role">Passenger</div>
+      </div>
+    </div>
+
+    <nav class="db-nav">
+      <div class="db-nav-section-label">Menu</div>
+      <button class="db-nav-item active" data-section="overview" onclick="showSection('overview', this)">
+        <span class="db-nav-icon">🏠</span> Overview
+      </button>
+      <button class="db-nav-item" data-section="bookings" onclick="showSection('bookings', this)">
+        <span class="db-nav-icon">📋</span> My Bookings
+        <span class="db-nav-badge" id="bookingsBadge" style="display:none">0</span>
+      </button>
+      <button class="db-nav-item" data-section="book" onclick="showSection('book', this)">
+        <span class="db-nav-icon">🏍️</span> Book a Ride
+      </button>
+      <button class="db-nav-item" data-section="profile" onclick="showSection('profile', this)">
+        <span class="db-nav-icon">👤</span> My Profile
+      </button>
+
+      <div class="db-nav-section-label" style="margin-top:0.8rem">Other</div>
+      <button class="db-nav-item" data-section="notifications" onclick="showSection('notifications', this)">
+        <span class="db-nav-icon">🔔</span> Notifications
+        <span class="db-nav-badge" id="notifBadge" style="display:none">0</span>
+      </button>
+      <button class="db-nav-item" onclick="window.open('fleet.html','_blank')">
+        <span class="db-nav-icon">🔍</span> Browse Fleet
+      </button>
+      <button class="db-nav-item" onclick="window.open('contact.html','_blank')">
+        <span class="db-nav-icon">💬</span> Support
+      </button>
+    </nav>
+
+    <div class="db-sidebar-footer">
+      <button class="db-logout-btn" onclick="doLogout()">
+        <span>🚪</span> Sign Out
+      </button>
+      <p style="font-size:0.7rem;color:#555;text-align:center;margin-top:0.75rem;line-height:1.4;">Made with ❤️ for the riding community by David Macharia .</p>
+    </div>
+  </aside>
+
+  <!-- ===== MAIN ===== -->
+  <div class="db-main">
+
+    <!-- TOP BAR -->
+    <header class="db-topbar">
+      <button class="db-mobile-menu-btn" onclick="toggleSidebar()">☰</button>
+      <span class="db-page-title" id="pageTitle">Dashboard</span>
+      <div class="db-topbar-right">
+        <button class="db-notif-btn" onclick="showSection('notifications', document.querySelector('[data-section=notifications]'))" title="Notifications">
+          🔔
+          <span class="db-notif-dot" id="topNotifDot" style="display:none"></span>
+        </button>
+        <div class="db-topbar-avatar" id="topbarAvatar" title="Profile" onclick="showSection('profile', document.querySelector('[data-section=profile]'))">?</div>
+      </div>
+    </header>
+
+    <!-- CONTENT -->
+    <main class="db-content">
+
+      <!-- ===== OVERVIEW ===== -->
+      <section class="db-section active" id="section-overview">
+
+        <div class="db-welcome-banner">
+          <div class="db-welcome-text">
+            <h1 id="overviewGreeting">Welcome back! 👋</h1>
+            <p id="overviewSub">Ready for your next adventure? Book a ride in seconds.</p>
+          </div>
+          <div class="db-welcome-emoji">🏍️</div>
+          <button class="db-welcome-action" onclick="showSection('book', document.querySelector('[data-section=book]'))">Book a Ride →</button>
+        </div>
+
+        <!-- Stats -->
+        <div class="db-stats-grid">
+          <div class="db-stat-card">
+            <div class="db-stat-top">
+              <div class="db-stat-icon orange">🗓️</div>
+              <span class="db-stat-change na" id="statUpcomingLabel">Upcoming</span>
+            </div>
+            <div class="db-stat-value" id="statUpcoming">0</div>
+            <div class="db-stat-label">Upcoming Trips</div>
+          </div>
+          <div class="db-stat-card">
+            <div class="db-stat-top">
+              <div class="db-stat-icon green">✅</div>
+              <span class="db-stat-change up">+ this month</span>
+            </div>
+            <div class="db-stat-value" id="statCompleted">0</div>
+            <div class="db-stat-label">Completed Trips</div>
+          </div>
+          <div class="db-stat-card">
+            <div class="db-stat-top">
+              <div class="db-stat-icon blue">💰</div>
+              <span class="db-stat-change na">Total</span>
+            </div>
+            <div class="db-stat-value" id="statSpent">$0</div>
+            <div class="db-stat-label">Amount Spent</div>
+          </div>
+          <div class="db-stat-card">
+            <div class="db-stat-top">
+              <div class="db-stat-icon yellow">⭐</div>
+              <span class="db-stat-change up">+ earned</span>
+            </div>
+            <div class="db-stat-value" id="statLoyalty">0</div>
+            <div class="db-stat-label">Loyalty Points</div>
+          </div>
+        </div>
+
+        <div class="db-grid-2">
+          <!-- Active Booking -->
+          <div class="db-card">
+            <div class="db-card-header">
+              <span class="db-card-title">Active / Upcoming Booking</span>
+              <button class="db-card-action" onclick="showSection('bookings', document.querySelector('[data-section=bookings]'))">View All</button>
+            </div>
+            <div class="db-card-body" id="activeBookingBody">
+              <div class="db-empty">
+                <div class="empty-icon">🗓️</div>
+                <h3>No Active Booking</h3>
+                <p>Book your first ride and it'll appear here.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Actions -->
+          <div class="db-card">
+            <div class="db-card-header">
+              <span class="db-card-title">Quick Actions</span>
+            </div>
+            <div class="db-card-body">
+              <div class="db-quick-actions">
+                <button class="db-quick-action-btn" onclick="showSection('book', document.querySelector('[data-section=book]'))">
+                  <div class="qicon orange">🏍️</div>
+                  <div>
+                    <div style="font-weight:700;color:var(--white)">Book a Ride</div>
+                    <div style="font-size:0.75rem;color:var(--text-muted);font-weight:400">Choose your bike & dates</div>
+                  </div>
+                  <span class="arrow">›</span>
+                </button>
+                <button class="db-quick-action-btn" onclick="window.open('fleet.html','_blank')">
+                  <div class="qicon blue">🔍</div>
+                  <div>
+                    <div style="font-weight:700;color:var(--white)">Browse Fleet</div>
+                    <div style="font-size:0.75rem;color:var(--text-muted);font-weight:400">See available bikes</div>
+                  </div>
+                  <span class="arrow">›</span>
+                </button>
+                <button class="db-quick-action-btn" onclick="showSection('bookings', document.querySelector('[data-section=bookings]'))">
+                  <div class="qicon green">📋</div>
+                  <div>
+                    <div style="font-weight:700;color:var(--white)">My Bookings</div>
+                    <div style="font-size:0.75rem;color:var(--text-muted);font-weight:400">View booking history</div>
+                  </div>
+                  <span class="arrow">›</span>
+                </button>
+                <button class="db-quick-action-btn" onclick="window.open('contact.html','_blank')">
+                  <div class="qicon yellow">💬</div>
+                  <div>
+                    <div style="font-weight:700;color:var(--white)">Contact Support</div>
+                    <div style="font-size:0.75rem;color:var(--text-muted);font-weight:400">We're here to help</div>
+                  </div>
+                  <span class="arrow">›</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Online Riders -->
+        <div class="db-card" style="margin-top:1.5rem">
+          <div class="db-card-header">
+            <span class="db-card-title">🟢 Available Riders</span>
+            <span style="font-size:0.78rem;color:var(--text-muted)" id="onlineRidersCount">Checking…</span>
+          </div>
+          <div id="onlineRidersCard">
+            <div class="db-empty"><div class="empty-icon">🏍️</div><h3>No riders online</h3><p>Check back soon!</p></div>
+          </div>
+        </div>
+
+        <!-- Recent Bookings Table -->
+        <div class="db-card">
+          <div class="db-card-header">
+            <span class="db-card-title">Recent Trips</span>
+            <button class="db-card-action" onclick="showSection('bookings', document.querySelector('[data-section=bookings]'))">View All</button>
+          </div>
+          <div class="db-table-wrap" id="recentTripsTable">
+            <div class="db-empty">
+              <div class="empty-icon">🏍️</div>
+              <h3>No trips yet</h3>
+              <p>Your completed rides will show up here.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Loyalty Progress -->
+        <div class="db-card" style="margin-top:1.5rem">
+          <div class="db-card-header">
+            <span class="db-card-title">⭐ Loyalty Programme</span>
+          </div>
+          <div class="db-card-body">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem">
+              <span style="font-size:0.85rem;color:var(--text-soft);font-weight:600" id="loyaltyTierLabel">Bronze Member</span>
+              <span style="font-size:0.82rem;color:var(--text-muted)" id="loyaltyPts">0 / 500 pts</span>
+            </div>
+            <div class="db-loyalty-bar-wrap">
+              <div class="db-loyalty-bar-fill" id="loyaltyBar" style="width:0%"></div>
+            </div>
+            <div class="db-loyalty-labels">
+              <span>Bronze</span><span>Silver (500 pts)</span><span>Gold (1000 pts)</span>
+            </div>
+            <p style="font-size:0.78rem;color:var(--text-muted);margin-top:0.75rem">Earn 10 pts for every $1 spent. Redeem for free upgrades, discounts and priority support.</p>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ===== MY BOOKINGS ===== -->
+      <section class="db-section" id="section-bookings">
+        <div class="db-card">
+          <div class="db-card-header">
+            <span class="db-card-title">My Bookings</span>
+            <button class="db-card-action" onclick="showSection('book', document.querySelector('[data-section=book]'))">+ New Booking</button>
+          </div>
+          <div class="db-filter-bar" id="bookingsFilterBar">
+            <button class="db-filter-btn active" onclick="filterBookingsTable('all', this)">All</button>
+            <button class="db-filter-btn" onclick="filterBookingsTable('active', this)">Active</button>
+            <button class="db-filter-btn" onclick="filterBookingsTable('upcoming', this)">Upcoming</button>
+            <button class="db-filter-btn" onclick="filterBookingsTable('completed', this)">Completed</button>
+            <button class="db-filter-btn" onclick="filterBookingsTable('cancelled', this)">Cancelled</button>
+          </div>
+          <div class="db-table-wrap" id="allBookingsTable">
+            <div class="db-empty">
+              <div class="empty-icon">📋</div>
+              <h3>No bookings yet</h3>
+              <p>Once you book a ride it will appear here.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== BOOK A RIDE ===== -->
+      <section class="db-section" id="section-book">
+        <div class="db-grid-2" style="align-items:start">
+          <div class="db-card">
+            <div class="db-card-header">
+              <span class="db-card-title">🏍️ Book a Ride</span>
+            </div>
+            <div class="db-card-body">
+              <form class="db-form" onsubmit="submitDashboardBooking(event)">
+                <div class="db-field">
+                  <label>Choose a Motorbike</label>
+                  <select id="dbBikeSelect" onchange="dbUpdateBike()" required>
+                    <option value="">-- Select a bike --</option>
+                    <option value="Honda CB500F|45">Honda CB500F — $45/day &nbsp;(Beginner)</option>
+                    <option value="Yamaha MT-07|70">Yamaha MT-07 — $70/day &nbsp;(Intermediate)</option>
+                    <option value="Kawasaki Z900|85">Kawasaki Z900 — $85/day &nbsp;(Advanced)</option>
+                    <option value="BMW R 1250 GS|120">BMW R 1250 GS — $120/day &nbsp;(Adventure)</option>
+                    <option value="Honda Africa Twin|110">Honda Africa Twin — $110/day &nbsp;(Adventure)</option>
+                    <option value="Harley-Davidson Iron 883|95">Harley-Davidson Iron 883 — $95/day &nbsp;(Cruiser)</option>
+                  </select>
+                </div>
+                <div class="db-form-row">
+                  <div class="db-field">
+                    <label>Pick-Up Date</label>
+                    <input type="date" id="dbPickup" onchange="dbCalcTotal()" required />
+                  </div>
+                  <div class="db-field">
+                    <label>Return Date</label>
+                    <input type="date" id="dbReturn" onchange="dbCalcTotal()" required />
+                  </div>
+                </div>
+                <div class="db-field">
+                  <label>Pick-Up Location</label>
+                  <select id="dbLocation" required>
+                    <option value="">-- Select depot --</option>
+                    <option>Downtown Depot — 123 Ride Street</option>
+                    <option>Airport Branch — Terminal 2</option>
+                    <option>North Station — 88 North Ave</option>
+                    <option>South Hub — 44 South Blvd</option>
+                  </select>
+                </div>
+                <div class="db-field">
+                  <label>Add-Ons <span style="color:var(--text-muted);font-weight:400">(optional)</span></label>
+                  <div style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-top:0.2rem">
+                    <label style="display:flex;align-items:center;gap:0.4rem;font-size:0.82rem;color:var(--text-muted);cursor:pointer">
+                      <input type="checkbox" value="Helmet (+$5/day)" style="accent-color:var(--primary);width:auto" /> Helmet (+$5/day)
+                    </label>
+                    <label style="display:flex;align-items:center;gap:0.4rem;font-size:0.82rem;color:var(--text-muted);cursor:pointer">
+                      <input type="checkbox" value="Jacket (+$8/day)" style="accent-color:var(--primary);width:auto" /> Jacket (+$8/day)
+                    </label>
+                    <label style="display:flex;align-items:center;gap:0.4rem;font-size:0.82rem;color:var(--text-muted);cursor:pointer">
+                      <input type="checkbox" value="GPS (+$3/day)" style="accent-color:var(--primary);width:auto" /> GPS (+$3/day)
+                    </label>
+                    <label style="display:flex;align-items:center;gap:0.4rem;font-size:0.82rem;color:var(--text-muted);cursor:pointer">
+                      <input type="checkbox" value="Insurance (+$15/day)" style="accent-color:var(--primary);width:auto" /> Insurance (+$15/day)
+                    </label>
+                  </div>
+                </div>
+                <div class="db-field">
+                  <label>Special Requests <span style="color:var(--text-muted);font-weight:400">(optional)</span></label>
+                  <textarea id="dbNotes" placeholder="Any specific requirements…"></textarea>
+                </div>
+
+                <!-- Summary -->
+                <div class="db-summary-box" id="dbSummaryBox" style="display:none">
+                  <div class="db-summary-row"><span>Bike</span><span id="dbSumBike">—</span></div>
+                  <div class="db-summary-row"><span>Duration</span><span id="dbSumDays">—</span></div>
+                  <div class="db-summary-row"><span>Rate</span><span id="dbSumRate">—</span></div>
+                  <div class="db-summary-row"><span>Add-Ons</span><span id="dbSumAddons">$0</span></div>
+                  <div class="db-summary-row" style="margin-top:0.25rem"><span>Total</span><span id="dbSumTotal">—</span></div>
+                </div>
+
+                <div class="db-form-actions">
+                  <button type="submit" class="db-btn-primary">Confirm Booking →</button>
+                  <button type="button" class="db-btn-outline" onclick="document.getElementById('section-book').querySelector('form').reset();document.getElementById('dbSummaryBox').style.display='none'">Clear</button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <!-- Sidebar info -->
+          <div style="display:flex;flex-direction:column;gap:1.2rem">
+            <div class="db-card">
+              <div class="db-card-header"><span class="db-card-title">📍 Depot Locations</span></div>
+              <div class="db-card-body" style="display:flex;flex-direction:column;gap:0.85rem">
+                <div style="display:flex;gap:0.75rem;align-items:flex-start">
+                  <span style="font-size:1.3rem">🏙️</span>
+                  <div><div style="font-size:0.85rem;font-weight:700;color:var(--white)">Downtown Depot</div><div style="font-size:0.78rem;color:var(--text-muted)">123 Ride Street · Mon–Sun 7am–9pm</div></div>
+                </div>
+                <div style="display:flex;gap:0.75rem;align-items:flex-start">
+                  <span style="font-size:1.3rem">✈️</span>
+                  <div><div style="font-size:0.85rem;font-weight:700;color:var(--white)">Airport Branch</div><div style="font-size:0.78rem;color:var(--text-muted)">Terminal 2 · 24/7 Open</div></div>
+                </div>
+                <div style="display:flex;gap:0.75rem;align-items:flex-start">
+                  <span style="font-size:1.3rem">🧭</span>
+                  <div><div style="font-size:0.85rem;font-weight:700;color:var(--white)">North Station</div><div style="font-size:0.78rem;color:var(--text-muted)">88 North Ave · Mon–Sat 8am–8pm</div></div>
+                </div>
+                <div style="display:flex;gap:0.75rem;align-items:flex-start">
+                  <span style="font-size:1.3rem">🌄</span>
+                  <div><div style="font-size:0.85rem;font-weight:700;color:var(--white)">South Hub</div><div style="font-size:0.78rem;color:var(--text-muted)">44 South Blvd · Mon–Fri 9am–7pm</div></div>
+                </div>
+              </div>
+            </div>
+            <div class="db-card">
+              <div class="db-card-header"><span class="db-card-title">✅ Booking Includes</span></div>
+              <div class="db-card-body" style="display:flex;flex-direction:column;gap:0.6rem">
+                <div style="font-size:0.82rem;color:var(--text-muted);display:flex;gap:0.5rem;align-items:flex-start"><span>🔧</span> Free roadside assistance</div>
+                <div style="font-size:0.82rem;color:var(--text-muted);display:flex;gap:0.5rem;align-items:flex-start"><span>⛽</span> Full tank on pickup</div>
+                <div style="font-size:0.82rem;color:var(--text-muted);display:flex;gap:0.5rem;align-items:flex-start"><span>📞</span> 24/7 support line</div>
+                <div style="font-size:0.82rem;color:var(--text-muted);display:flex;gap:0.5rem;align-items:flex-start"><span>↩️</span> Free cancellation up to 24h</div>
+                <div style="font-size:0.82rem;color:var(--text-muted);display:flex;gap:0.5rem;align-items:flex-start"><span>⭐</span> Loyalty points on every booking</div>
+              </div>
+            </div>
+            <div class="db-card">
+              <div class="db-card-header">
+                <span class="db-card-title">🟢 Online Riders</span>
+                <span style="font-size:0.78rem;color:var(--text-muted)" id="onlineRidersCountBook">Checking…</span>
+              </div>
+              <div id="onlineRidersBook">
+                <div class="db-empty" style="padding:1.2rem 1rem"><p style="font-size:0.82rem;color:var(--text-muted)">No riders online right now.</p></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== PROFILE ===== -->
+      <section class="db-section" id="section-profile">
+        <div class="db-card">
+          <div class="db-profile-header">
+            <div class="db-profile-avatar-lg" id="profileAvatarLg">?</div>
+            <div class="db-profile-info">
+              <h2 id="profileFullName">—</h2>
+              <p id="profileEmail" style="color:var(--text-muted)">—</p>
+              <div class="db-profile-meta">
+                <span>🏍️ Passenger</span>
+                <span id="profileJoinDate">📅 Joined —</span>
+                <span id="profileTripCount">✅ 0 trips</span>
+                <span id="profileLoyalty">⭐ 0 pts</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="db-card-body" style="max-width:680px">
+            <h3 style="font-size:0.9rem;font-weight:700;color:var(--white);margin-bottom:1.2rem">Edit Profile</h3>
+            <form class="db-form" onsubmit="saveProfile(event)">
+              <div class="db-form-row">
+                <div class="db-field">
+                  <label>First Name</label>
+                  <input type="text" id="pfFirst" placeholder="Jane" required />
+                </div>
+                <div class="db-field">
+                  <label>Last Name</label>
+                  <input type="text" id="pfLast" placeholder="Doe" required />
+                </div>
+              </div>
+              <div class="db-form-row">
+                <div class="db-field">
+                  <label>Email Address</label>
+                  <input type="email" id="pfEmail" placeholder="you@example.com" required />
+                </div>
+                <div class="db-field">
+                  <label>Phone Number</label>
+                  <input type="tel" id="pfPhone" placeholder="+1 (555) 000-0000" />
+                </div>
+              </div>
+              <div class="db-field">
+                <label>Bio / Note</label>
+                <textarea id="pfBio" placeholder="Tell us a little about yourself…"></textarea>
+              </div>
+
+              <hr style="border:none;border-top:1px solid var(--border);margin:0.5rem 0" />
+              <h3 style="font-size:0.9rem;font-weight:700;color:var(--white);margin-bottom:0.5rem">Change Password</h3>
+              <div class="db-form-row">
+                <div class="db-field">
+                  <label>New Password <span style="color:var(--text-muted);font-weight:400">(leave blank to keep current)</span></label>
+                  <input type="password" id="pfNewPwd" placeholder="••••••••" minlength="8" />
+                </div>
+                <div class="db-field">
+                  <label>Confirm New Password</label>
+                  <input type="password" id="pfConfirmPwd" placeholder="••••••••" minlength="8" />
+                </div>
+              </div>
+
+              <div class="db-form-actions">
+                <button type="submit" class="db-btn-primary">Save Changes</button>
+                <span id="profileSaveMsg" style="font-size:0.82rem;color:var(--success);display:none">✓ Profile saved!</span>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== NOTIFICATIONS ===== -->
+      <section class="db-section" id="section-notifications">
+        <div class="db-card">
+          <div class="db-card-header">
+            <span class="db-card-title">🔔 Notifications</span>
+            <button class="db-card-action" onclick="markAllRead()">Mark all as read</button>
+          </div>
+          <div class="db-notif-list" id="notifList">
+            <div class="db-empty">
+              <div class="empty-icon">🔔</div>
+              <h3>All caught up!</h3>
+              <p>You have no notifications right now.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ===== BOOKING CONFIRMATION MODAL ===== -->
+  <div id="dbBookingModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.75);backdrop-filter:blur(6px);z-index:500;align-items:center;justify-content:center;padding:1.5rem">
+    <div style="background:var(--dark2);border:1px solid var(--border);border-radius:20px;padding:2.5rem 2rem;width:100%;max-width:420px;text-align:center;animation:dbFadeIn .25s ease">
+      <div style="font-size:3.5rem;margin-bottom:1rem">✅</div>
+      <h2 style="font-size:1.4rem;font-weight:900;color:var(--white);margin-bottom:0.75rem">Booking Confirmed!</h2>
+      <p id="dbModalMsg" style="font-size:0.88rem;color:var(--text-muted);line-height:1.6;margin-bottom:0.5rem"></p>
+      <p style="font-size:0.8rem;color:var(--text-muted);margin-bottom:2rem">A confirmation has been added to your bookings.</p>
+      <div style="display:flex;gap:0.75rem;justify-content:center">
+        <button onclick="closeDbModal()" style="background:var(--dark3);border:1px solid var(--border);color:var(--text);border-radius:10px;padding:0.65rem 1.3rem;font-size:0.88rem;font-weight:600;cursor:pointer;font-family:inherit">Back to Dashboard</button>
+        <button onclick="showSection('bookings',document.querySelector('[data-section=bookings]'));closeDbModal()" style="background:var(--primary);color:#fff;border:none;border-radius:10px;padding:0.65rem 1.3rem;font-size:0.88rem;font-weight:700;cursor:pointer;font-family:inherit">View Bookings →</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+  // ===== AUTH GUARD =====
+  const user = JSON.parse(localStorage.getItem('mbCurrentUser') || 'null');
+  if (!user || user.role !== 'passenger') {
+    window.location.href = 'index.html';
+  }
+
+  // ===== HELPERS =====
+  function getUser() {
+    return JSON.parse(localStorage.getItem('mbCurrentUser') || 'null');
+  }
+
+  function saveUser(u) {
+    const users = JSON.parse(localStorage.getItem('mbUsers') || '[]');
+    const idx = users.findIndex(x => x.id === u.id);
+    if (idx > -1) users[idx] = u;
+    localStorage.setItem('mbUsers', JSON.stringify(users));
+    localStorage.setItem('mbCurrentUser', JSON.stringify(u));
+  }
+
+  function fmtDate(str) {
+    return new Date(str).toLocaleDateString('en-US', { year:'numeric', month:'short', day:'numeric' });
+  }
+
+  function genRef() { return 'MB-' + Math.random().toString(36).substring(2,8).toUpperCase(); }
+
+  // ===== SEED DEMO BOOKINGS (first-time users) =====
+  function seedDemoBookings(u) {
+    if (u.bookings && u.bookings.length > 0) return u;
+    const today = new Date();
+    const d = (n) => { const x = new Date(today); x.setDate(x.getDate() + n); return x.toISOString().split('T')[0]; };
+    u.bookings = [
+      { ref: genRef(), bike: 'Yamaha MT-07', pricePerDay: 70, pickup: d(3), ret: d(6), days: 3, total: 210, location: 'Downtown Depot', status: 'upcoming', addons: 'Helmet (+$5/day)', notes: '', date: today.toISOString() },
+      { ref: genRef(), bike: 'Honda CB500F', pricePerDay: 45, pickup: d(-20), ret: d(-17), days: 3, total: 135, location: 'Airport Branch', status: 'completed', addons: '', notes: '', date: new Date(today.setDate(today.getDate()-20)).toISOString() },
+      { ref: genRef(), bike: 'Honda CB500F', pricePerDay: 45, pickup: d(-50), ret: d(-47), days: 3, total: 135, location: 'North Station', status: 'completed', addons: 'GPS (+$3/day)', notes: '', date: new Date().toISOString() }
+    ];
+    u.loyaltyPoints = Math.round((210 + 135 + 135) * 10);
+    saveUser(u);
+    return u;
+  }
+
+  // ===== INIT =====
+  let currentUser = getUser();
+  currentUser = seedDemoBookings(currentUser);
+
+  function init() {
+    const u = currentUser;
+    const initials = (u.firstName[0] + u.lastName[0]).toUpperCase();
+
+    // Sidebar & topbar
+    document.getElementById('sidebarAvatar').textContent = initials;
+    document.getElementById('sidebarName').textContent = u.firstName + ' ' + u.lastName;
+    document.getElementById('topbarAvatar').textContent = initials;
+
+    // Overview greeting
+    const hour = new Date().getHours();
+    const greet = hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening';
+    document.getElementById('overviewGreeting').textContent = greet + ', ' + u.firstName + '! 👋';
+
+    // Stats
+    const bookings = u.bookings || [];
+    const upcoming   = bookings.filter(b => b.status === 'upcoming' || b.status === 'active').length;
+    const completed  = bookings.filter(b => b.status === 'completed').length;
+    const totalSpent = bookings.filter(b => b.status !== 'cancelled').reduce((s, b) => s + (b.total || 0), 0);
+    document.getElementById('statUpcoming').textContent  = upcoming;
+    document.getElementById('statCompleted').textContent = completed;
+    document.getElementById('statSpent').textContent     = '$' + totalSpent.toFixed(0);
+    document.getElementById('statLoyalty').textContent   = u.loyaltyPoints || 0;
+
+    // Loyalty bar
+    const pts = u.loyaltyPoints || 0;
+    const cap = 1000;
+    const pct = Math.min((pts / cap) * 100, 100);
+    document.getElementById('loyaltyBar').style.width = pct + '%';
+    document.getElementById('loyaltyPts').textContent = pts + ' / ' + cap + ' pts';
+    const tier = pts >= 1000 ? '🥇 Gold Member' : pts >= 500 ? '🥈 Silver Member' : '🥉 Bronze Member';
+    document.getElementById('loyaltyTierLabel').textContent = tier;
+
+    // Active booking card
+    const active = bookings.find(b => b.status === 'active' || b.status === 'upcoming');
+    if (active) {
+      document.getElementById('activeBookingBody').innerHTML =
+        '<div class="db-active-booking">' +
+        '<div class="db-booking-bike-row">' +
+          '<div class="db-booking-bike-icon">🏍️</div>' +
+          '<div class="db-booking-bike-info"><h4>' + active.bike + '</h4><p>$' + active.pricePerDay + '/day · ' + active.location + '</p></div>' +
+          '<span class="db-status-badge ' + active.status + '" style="margin-left:auto">' + cap1(active.status) + '</span>' +
+        '</div>' +
+        '<div class="db-booking-details">' +
+          '<div class="db-booking-detail"><div class="label">Pick-Up</div><div class="value">' + fmtDate(active.pickup) + '</div></div>' +
+          '<div class="db-booking-detail"><div class="label">Return</div><div class="value">' + fmtDate(active.ret) + '</div></div>' +
+          '<div class="db-booking-detail"><div class="label">Duration</div><div class="value">' + active.days + ' days</div></div>' +
+          '<div class="db-booking-detail"><div class="label">Total</div><div class="value" style="color:var(--primary)">$' + active.total.toFixed(2) + '</div></div>' +
+        '</div>' +
+        (active.addons ? '<p style="font-size:0.78rem;color:var(--text-muted)">Add-ons: ' + active.addons + '</p>' : '') +
+        '<div style="font-size:0.75rem;color:var(--text-muted)">Ref: <span style="font-family:monospace">' + active.ref + '</span></div>' +
+        '</div>';
+    }
+
+    // Recent trips table (overview)
+    renderBookingsTable('recentTripsTable', bookings.slice(-5).reverse(), true);
+
+    // All bookings table
+    renderBookingsTable('allBookingsTable', bookings.slice().reverse(), false);
+
+    // Notifications badge
+    const unread = (u.notifications || []).filter(n => !n.read).length;
+    if (unread > 0) {
+      document.getElementById('notifBadge').textContent = unread;
+      document.getElementById('notifBadge').style.display = '';
+      document.getElementById('topNotifDot').style.display = '';
+    }
+    renderNotifications();
+
+    // Profile section
+    document.getElementById('profileAvatarLg').textContent = initials;
+    document.getElementById('profileFullName').textContent = u.firstName + ' ' + u.lastName;
+    document.getElementById('profileEmail').textContent    = u.email;
+    document.getElementById('profileJoinDate').textContent = '📅 Joined ' + fmtDate(u.joinDate);
+    document.getElementById('profileTripCount').textContent= '✅ ' + completed + ' trips';
+    document.getElementById('profileLoyalty').textContent  = '⭐ ' + (u.loyaltyPoints || 0) + ' pts';
+
+    // Pre-fill profile form
+    document.getElementById('pfFirst').value = u.firstName || '';
+    document.getElementById('pfLast').value  = u.lastName  || '';
+    document.getElementById('pfEmail').value = u.email     || '';
+    document.getElementById('pfPhone').value = u.phone     || '';
+    document.getElementById('pfBio').value   = u.bio       || '';
+
+    // Bookings badge (upcoming count)
+    if (upcoming > 0) {
+      document.getElementById('bookingsBadge').textContent = upcoming;
+      document.getElementById('bookingsBadge').style.display = '';
+    }
+
+    // Min dates for book form
+    const today2 = new Date().toISOString().split('T')[0];
+    document.getElementById('dbPickup').min = today2;
+    document.getElementById('dbReturn').min = today2;
+
+    // Online riders
+    renderOnlineRiders();
+  }
+
+  function cap1(s) { return s ? s[0].toUpperCase() + s.slice(1) : s; }
+
+  // ===== RENDER BOOKINGS TABLE =====
+  function renderBookingsTable(containerId, bookings, compact) {
+    const el = document.getElementById(containerId);
+    if (!bookings || bookings.length === 0) {
+      el.innerHTML = '<div class="db-empty"><div class="empty-icon">📋</div><h3>No bookings yet</h3><p>Your rides will appear here once booked.</p></div>';
+      return;
+    }
+    let html = '<table class="db-table"><thead><tr>' +
+      '<th>Reference</th><th>Bike</th>' +
+      (compact ? '' : '<th>Location</th>') +
+      '<th>Pick-Up</th><th>Return</th><th>Days</th><th>Total</th><th>Status</th>' +
+      '</tr></thead><tbody>';
+    bookings.forEach(b => {
+      html += '<tr data-status="' + b.status + '">' +
+        '<td><span class="ref-code">' + b.ref + '</span></td>' +
+        '<td><span class="bike-name">' + b.bike + '</span></td>' +
+        (compact ? '' : '<td style="font-size:0.8rem;color:var(--text-muted)">' + b.location + '</td>') +
+        '<td>' + fmtDate(b.pickup) + '</td>' +
+        '<td>' + fmtDate(b.ret) + '</td>' +
+        '<td>' + b.days + 'd</td>' +
+        '<td style="font-weight:700;color:var(--primary)">$' + b.total.toFixed(2) + '</td>' +
+        '<td><span class="db-status-badge ' + b.status + '">' + cap1(b.status) + '</span></td>' +
+        '</tr>';
+    });
+    html += '</tbody></table>';
+    el.innerHTML = html;
+  }
+
+  // ===== FILTER BOOKINGS TABLE =====
+  function filterBookingsTable(status, btn) {
+    document.querySelectorAll('.db-filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const filtered = status === 'all'
+      ? (currentUser.bookings || []).slice().reverse()
+      : (currentUser.bookings || []).filter(b => b.status === status).slice().reverse();
+    renderBookingsTable('allBookingsTable', filtered, false);
+  }
+
+  // ===== BOOK A RIDE (dashboard form) =====
+  let dbSelectedBike = '', dbPricePerDay = 0;
+
+  function dbUpdateBike() {
+    const val = document.getElementById('dbBikeSelect').value;
+    if (!val) return;
+    const parts = val.split('|');
+    dbSelectedBike = parts[0];
+    dbPricePerDay = parseFloat(parts[1]);
+    dbCalcTotal();
+  }
+
+  function dbCalcTotal() {
+    const pVal = document.getElementById('dbPickup').value;
+    const rVal = document.getElementById('dbReturn').value;
+    if (!pVal || !rVal || !dbSelectedBike) return;
+    const p = new Date(pVal), r = new Date(rVal);
+    if (r <= p) { document.getElementById('dbReturn').setCustomValidity('Return must be after pick-up.'); document.getElementById('dbSummaryBox').style.display='none'; return; }
+    document.getElementById('dbReturn').setCustomValidity('');
+    const days = Math.round((r - p) / 86400000);
+
+    // Add-on cost
+    let addonCost = 0;
+    const addonNames = [];
+    document.querySelectorAll('#section-book input[type=checkbox]:checked').forEach(cb => {
+      const match = cb.value.match(/\+\$(\d+)/);
+      if (match) addonCost += parseFloat(match[1]) * days;
+      addonNames.push(cb.value);
+    });
+
+    const total = (dbPricePerDay * days) + addonCost;
+    document.getElementById('dbSumBike').textContent  = dbSelectedBike;
+    document.getElementById('dbSumDays').textContent  = days + ' day' + (days>1?'s':'');
+    document.getElementById('dbSumRate').textContent  = '$' + dbPricePerDay + '/day';
+    document.getElementById('dbSumAddons').textContent= addonCost > 0 ? '$' + addonCost.toFixed(2) : '$0';
+    document.getElementById('dbSumTotal').textContent = '$' + total.toFixed(2);
+    document.getElementById('dbSummaryBox').style.display = 'block';
+  }
+
+  // Re-calc when checkboxes change
+  document.querySelectorAll('#section-book input[type=checkbox]').forEach(cb => {
+    cb.addEventListener('change', dbCalcTotal);
+  });
+
+  function submitDashboardBooking(e) {
+    e.preventDefault();
+    if (!dbSelectedBike) { alert('Please select a bike.'); return; }
+    const pVal = document.getElementById('dbPickup').value;
+    const rVal = document.getElementById('dbReturn').value;
+    const loc  = document.getElementById('dbLocation').value;
+    const days = Math.round((new Date(rVal) - new Date(pVal)) / 86400000);
+
+    const addonNames = [];
+    let addonCost = 0;
+    document.querySelectorAll('#section-book input[type=checkbox]:checked').forEach(cb => {
+      const match = cb.value.match(/\+\$(\d+)/);
+      if (match) addonCost += parseFloat(match[1]) * days;
+      addonNames.push(cb.value);
+    });
+    const total = dbPricePerDay * days + addonCost;
+    const ref   = genRef();
+
+    const booking = {
+      ref, bike: dbSelectedBike, pricePerDay: dbPricePerDay,
+      pickup: pVal, ret: rVal, days, total, location: loc,
+      status: 'upcoming', addons: addonNames.join(', '),
+      notes: document.getElementById('dbNotes').value,
+      date: new Date().toISOString()
+    };
+
+    currentUser.bookings = currentUser.bookings || [];
+    currentUser.bookings.push(booking);
+    const earnedPts = Math.round(total * 10);
+    currentUser.loyaltyPoints = (currentUser.loyaltyPoints || 0) + earnedPts;
+    saveUser(currentUser);
+
+    document.getElementById('dbModalMsg').innerHTML =
+      '<strong style="color:var(--white)">' + dbSelectedBike + '</strong> booked from ' +
+      '<strong>' + fmtDate(pVal) + '</strong> to <strong>' + fmtDate(rVal) + '</strong>' +
+      ' (' + days + ' days) from <strong>' + loc + '</strong>.<br/><br/>' +
+      'Total: <strong style="color:var(--primary)">$' + total.toFixed(2) + '</strong> &nbsp;·&nbsp; +' + earnedPts + ' loyalty pts earned<br/>' +
+      '<span style="font-size:0.78rem;font-family:monospace;color:var(--text-muted)">Ref: ' + ref + '</span>';
+
+    document.getElementById('dbBookingModal').style.display = 'flex';
+    e.target.reset();
+    dbSelectedBike = '';
+    dbPricePerDay = 0;
+    document.getElementById('dbSummaryBox').style.display = 'none';
+    init(); // refresh all stats
+  }
+
+  function closeDbModal() {
+    document.getElementById('dbBookingModal').style.display = 'none';
+  }
+
+  // ===== ONLINE RIDERS =====
+  function renderOnlineRiders() {
+    const allUsers = JSON.parse(localStorage.getItem('mbUsers') || '[]');
+    const onlineRiders = allUsers.filter(u => u.role === 'rider' && u.isOnline);
+
+    const countEl1 = document.getElementById('onlineRidersCount');
+    const countEl2 = document.getElementById('onlineRidersCountBook');
+    const countText = onlineRiders.length > 0
+      ? onlineRiders.length + ' rider' + (onlineRiders.length !== 1 ? 's' : '') + ' available'
+      : 'None online';
+    if (countEl1) countEl1.textContent = countText;
+    if (countEl2) countEl2.textContent = countText;
+
+    const emptyHtml = '<div class="db-empty" style="padding:1.5rem 1rem"><div class="empty-icon" style="font-size:2rem">🏍️</div><h3>No Riders Online</h3><p style="font-size:0.82rem">All riders are currently offline. Check back soon!</p></div>';
+
+    ['onlineRidersCard', 'onlineRidersBook'].forEach(cid => {
+      const el = document.getElementById(cid);
+      if (!el) return;
+      if (onlineRiders.length === 0) { el.innerHTML = emptyHtml; return; }
+
+      el.innerHTML = onlineRiders.map(r => {
+        const initials = ((r.firstName||'?')[0] + (r.lastName||'?')[0]).toUpperCase();
+        const bike = r.bike ? r.bike.make + ' ' + r.bike.model + (r.bike.year ? ' (' + r.bike.year + ')' : '') : 'Bike not listed';
+        const reviews = r.reviews || [];
+        const avg = reviews.length ? (reviews.reduce((s, rv) => s + rv.rating, 0) / reviews.length).toFixed(1) : null;
+        const ridesDone = (r.rides || []).filter(rd => rd.status === 'completed').length;
+        const city = r.serviceCity || '';
+        return '<div class="db-rider-item">' +
+          '<div class="db-rider-avatar">' + initials + '<span class="db-rider-online-dot"></span></div>' +
+          '<div class="db-rider-info">' +
+            '<div class="db-rider-name">' + r.firstName + ' ' + r.lastName + '</div>' +
+            '<div class="db-rider-bike">🏍️ ' + bike + '</div>' +
+            '<div class="db-rider-meta">' +
+              (avg ? '<span style="color:#f59e0b">' + avg + ' ★</span>' : '<span style="color:var(--text-muted)">No ratings</span>') +
+              ' &middot; <span style="color:var(--text-muted)">' + ridesDone + ' rides</span>' +
+              (city ? ' &middot; <span style="color:var(--text-muted)">' + city + '</span>' : '') +
+            '</div>' +
+          '</div>' +
+          '<span class="db-rider-status-badge">🟢 Online</span>' +
+        '</div>';
+      }).join('');
+    });
+  }
+
+  // ===== SAVE PROFILE =====
+  function saveProfile(e) {
+    e.preventDefault();
+    const newPwd = document.getElementById('pfNewPwd').value;
+    const confPwd = document.getElementById('pfConfirmPwd').value;
+    if (newPwd && newPwd !== confPwd) { alert('Passwords do not match.'); return; }
+    currentUser.firstName = document.getElementById('pfFirst').value.trim();
+    currentUser.lastName  = document.getElementById('pfLast').value.trim();
+    currentUser.email     = document.getElementById('pfEmail').value.trim();
+    currentUser.phone     = document.getElementById('pfPhone').value.trim();
+    currentUser.bio       = document.getElementById('pfBio').value.trim();
+    if (newPwd) currentUser.password = newPwd;
+    saveUser(currentUser);
+    const msg = document.getElementById('profileSaveMsg');
+    msg.style.display = 'inline';
+    setTimeout(() => { msg.style.display = 'none'; }, 3000);
+    init();
+  }
+
+  // ===== NOTIFICATIONS =====
+  function renderNotifications() {
+    const list = currentUser.notifications || [];
+    const el = document.getElementById('notifList');
+    if (list.length === 0) {
+      el.innerHTML = '<div class="db-empty"><div class="empty-icon">🔔</div><h3>All caught up!</h3><p>No notifications right now.</p></div>';
+      return;
+    }
+    const icons = ['📬','🏍️','⭐','💰','🔔','✅','⚠️'];
+    el.innerHTML = list.slice().reverse().map((n, i) =>
+      '<div class="db-notif-item ' + (n.read ? '' : 'unread') + '">' +
+        '<div class="db-notif-icon">' + icons[i % icons.length] + '</div>' +
+        '<div class="db-notif-content"><p>' + n.text + '</p><span class="time">' + n.time + '</span></div>' +
+        (!n.read ? '<div class="db-notif-unread-dot"></div>' : '') +
+      '</div>'
+    ).join('');
+  }
+
+  function markAllRead() {
+    (currentUser.notifications || []).forEach(n => n.read = true);
+    saveUser(currentUser);
+    document.getElementById('notifBadge').style.display = 'none';
+    document.getElementById('topNotifDot').style.display = 'none';
+    renderNotifications();
+  }
+
+  // ===== LOGOUT =====
+  function doLogout() {
+    localStorage.removeItem('mbCurrentUser');
+    window.location.href = 'index.html';
+  }
+
+  // ===== NAV SECTIONS =====
+  const sectionTitles = { overview:'Dashboard', bookings:'My Bookings', book:'Book a Ride', profile:'My Profile', notifications:'Notifications' };
+
+  function showSection(id, btn) {
+    document.querySelectorAll('.db-section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.db-nav-item').forEach(b => b.classList.remove('active'));
+    document.getElementById('section-' + id).classList.add('active');
+    if (btn) btn.classList.add('active');
+    document.getElementById('pageTitle').textContent = sectionTitles[id] || 'Dashboard';
+    if (window.innerWidth <= 768) closeSidebar();
+    // Refresh online riders when viewing relevant sections
+    if (id === 'overview' || id === 'book') renderOnlineRiders();
+  }
+
+  function toggleSidebar() {
+    const sidebar = document.getElementById('dbSidebar');
+    const backdrop = document.getElementById('dbBackdrop');
+    const isOpen = sidebar.classList.toggle('open');
+    if (backdrop) backdrop.classList.toggle('show', isOpen);
+    document.body.style.overflow = isOpen ? 'hidden' : '';
+  }
+  function closeSidebar() {
+    document.getElementById('dbSidebar').classList.remove('open');
+    const backdrop = document.getElementById('dbBackdrop');
+    if (backdrop) backdrop.classList.remove('show');
+    document.body.style.overflow = '';
+  }
+
+  // ===== RUN =====
+  init();
+  </script>
+<div class="db-sidebar-backdrop" id="dbBackdrop" onclick="closeSidebar()"></div>
+</body>
+</html>

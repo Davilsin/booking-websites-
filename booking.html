@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MotoBook – Book a Ride</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ====== NAVBAR ====== -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-brand">
+        <span class="brand-icon">🏍️</span>
+        <span class="brand-text">MotoBook</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html" data-page="home">Home</a></li>
+        <li><a href="fleet.html" data-page="fleet">Our Fleet</a></li>
+        <li><a href="booking.html" data-page="booking">Book Now</a></li>
+        <li><a href="contact.html" data-page="contact">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="#" class="btn-ghost" onclick="openSignIn();return false;">Sign In</a>
+        <a href="#" class="btn-primary btn-sm" onclick="openGetStarted();return false;">Get Started</a>
+      </div>
+      <button class="nav-hamburger" id="navHamburger" onclick="toggleMobileNav()" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="mobile-nav" id="mobileNav">
+      <ul class="mobile-nav-links">
+        <li><a href="index.html">🏠 Home</a></li>
+        <li><a href="fleet.html">🏍️ Our Fleet</a></li>
+        <li><a href="booking.html">📅 Book Now</a></li>
+        <li><a href="contact.html">📞 Contact</a></li>
+      </ul>
+      <div class="mobile-nav-actions">
+        <a href="#" class="mobile-nav-signin" onclick="openSignIn();closeMobileNav();return false;">Sign In</a>
+        <a href="#" class="btn-primary btn-sm" onclick="openGetStarted();closeMobileNav();return false;">Get Started</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ====== PAGE HERO ====== -->
+  <section class="page-hero">
+    <div class="page-hero-content">
+      <div class="section-tag">Reservations</div>
+      <h1>Book Your<br/><span class="hero-title-accent">Ride Today</span></h1>
+      <p>Fill in your details below and get confirmed in under 2 minutes. Free cancellation up to 24 hours before.</p>
+    </div>
+  </section>
+
+  <!-- ====== BOOKING SECTION ====== -->
+  <section class="section booking-page-section">
+    <div class="booking-page-layout">
+
+      <!-- FORM -->
+      <div class="booking-form-col">
+        <form class="booking-form" id="bookingForm" onsubmit="submitBooking(event)">
+
+          <div class="form-section-title">Personal Details</div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="fullName">Full Name</label>
+              <input type="text" id="fullName" placeholder="e.g. John Smith" required />
+            </div>
+            <div class="form-group">
+              <label for="email">Email Address</label>
+              <input type="email" id="email" placeholder="john@example.com" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" placeholder="+1 555 000 0000" required />
+          </div>
+
+          <div class="form-divider"></div>
+          <div class="form-section-title">Ride Details</div>
+
+          <div class="form-group">
+            <label for="bikeSelect">Select Motorbike</label>
+            <select id="bikeSelect" required onchange="updateBikeFromForm()">
+              <option value="" disabled selected>-- Choose a bike --</option>
+              <option value="Honda CB500F|45">Honda CB500F – $45/day</option>
+              <option value="Yamaha MT-07|70">Yamaha MT-07 – $70/day</option>
+              <option value="Kawasaki Z900|90">Kawasaki Z900 – $90/day</option>
+              <option value="BMW R1250GS|120">BMW R1250GS – $120/day</option>
+              <option value="Royal Enfield Meteor 350|35">Royal Enfield Meteor 350 – $35/day</option>
+            </select>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="pickupDate">Pick-up Date</label>
+              <input type="date" id="pickupDate" required onchange="calculateTotal()" />
+            </div>
+            <div class="form-group">
+              <label for="returnDate">Return Date</label>
+              <input type="date" id="returnDate" required onchange="calculateTotal()" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="pickupLocation">Pick-up Location</label>
+            <select id="pickupLocation" required>
+              <option value="" disabled selected>-- Choose location --</option>
+              <option value="Downtown Depot">Downtown Depot</option>
+              <option value="Airport Branch">Airport Branch</option>
+              <option value="North Station">North Station</option>
+              <option value="South Hub">South Hub</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="notes">Additional Notes <span style="font-weight:400;text-transform:none;">(optional)</span></label>
+            <textarea id="notes" rows="3" placeholder="Any special requests or requirements..."></textarea>
+          </div>
+
+          <div class="summary-box" id="summaryBox" style="display:none;">
+            <h4>📋 Booking Summary</h4>
+            <div class="summary-row"><span>Bike</span><span id="sumBike">—</span></div>
+            <div class="summary-row"><span>Duration</span><span id="sumDays">—</span></div>
+            <div class="summary-row"><span>Daily Rate</span><span id="sumRate">—</span></div>
+            <div class="summary-row total-row"><span>Total Estimated</span><span id="sumTotal">—</span></div>
+          </div>
+
+          <button type="submit" class="btn-primary btn-full">Confirm Booking →</button>
+          <p class="form-note">🔒 Secure booking. No credit card stored. Free cancellation up to 24hrs before.</p>
+        </form>
+      </div>
+
+      <!-- SIDEBAR -->
+      <aside class="booking-sidebar">
+        <div class="sidebar-card">
+          <h4>Why Book with Us?</h4>
+          <ul class="sidebar-list">
+            <li><span>✅</span> Instant confirmation by email</li>
+            <li><span>🛡️</span> All rides fully insured</li>
+            <li><span>💸</span> No hidden fees</li>
+            <li><span>🔒</span> Secure, encrypted payment</li>
+            <li><span>📞</span> 24/7 customer support</li>
+            <li><span>↩️</span> Free cancellation (24hrs)</li>
+          </ul>
+        </div>
+
+        <div class="sidebar-card sidebar-fleet-preview">
+          <h4>Not sure which bike?</h4>
+          <p>Browse our full fleet and find the perfect match for your journey.</p>
+          <a href="fleet.html" class="btn-outline" style="width:100%;text-align:center;display:block;margin-top:1rem;">View Our Fleet →</a>
+        </div>
+
+        <div class="sidebar-card sidebar-contact">
+          <h4>Need help?</h4>
+          <p>Our team is available 24/7 to assist you with your booking.</p>
+          <div class="sidebar-contact-items">
+            <div><span>📞</span> +1 (555) 123-4567</div>
+            <div><span>✉️</span> hello@motobook.com</div>
+          </div>
+        </div>
+      </aside>
+
+    </div>
+  </section>
+
+  <!-- ====== CONFIRMATION MODAL ====== -->
+  <div class="modal-overlay" id="modalOverlay" style="display:none;">
+    <div class="modal">
+      <div class="modal-icon">✅</div>
+      <h2>Booking Confirmed!</h2>
+      <p id="modalMessage"></p>
+      <p class="modal-sub">A confirmation email has been sent. See you on the road!</p>
+      <button class="btn-primary btn-full" onclick="closeModal()">Back to Home</button>
+    </div>
+  </div>
+
+  <!-- ====== FOOTER ====== -->
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-logo">🏍️ MotoBook</div>
+        <p>The smarter way to connect riders and passengers. Safe, fast, and always available.</p>
+        <div class="footer-social">
+          <a href="#">🐦</a>
+          <a href="#">📘</a>
+          <a href="#">📸</a>
+          <a href="#">▶️</a>
+        </div>
+      </div>
+      <div class="footer-links-group">
+        <h5>Company</h5>
+        <ul>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Press</a></li>
+          <li><a href="#">Blog</a></li>
+        </ul>
+      </div>
+      <div class="footer-links-group">
+        <h5>Navigate</h5>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="fleet.html">Our Fleet</a></li>
+          <li><a href="booking.html">Book a Ride</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+      </div>
+      <div class="footer-links-group">
+        <h5>Support</h5>
+        <ul>
+          <li><a href="#">Help Center</a></li>
+          <li><a href="#">Safety</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 MotoBook Inc. All rights reserved. Ride responsibly.</p>
+      <p>Made with ❤️ for the riding community by David Macharia .</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>setActiveNav('booking');</script>
+</body>
+</html>

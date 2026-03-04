@@ -1,0 +1,1680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MotoBook – Rider Dashboard</title>
+  <link rel="stylesheet" href="dashboard.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    /* ===== RIDER-SPECIFIC EXTRAS ===== */
+    .db-sidebar-logo .logo-badge.rider { background: #3b82f6; }
+
+    .db-earnings-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .db-earnings-card {
+      background: var(--dark2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.4rem 1.5rem;
+    }
+
+    .db-earnings-card h4 {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--text-muted);
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .db-earnings-card .amount {
+      font-size: 1.8rem;
+      font-weight: 900;
+      color: var(--white);
+      line-height: 1;
+      margin-bottom: 0.3rem;
+    }
+
+    .db-earnings-card .sub {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .db-payout-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.85rem 1.5rem;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+      font-size: 0.84rem;
+    }
+
+    .db-payout-row:last-child { border-bottom: none; }
+    .db-payout-row:hover { background: rgba(255,255,255,0.02); }
+
+    .db-payout-row .ride-info { color: var(--text); font-weight: 600; }
+    .db-payout-row .ride-date { font-size: 0.75rem; color: var(--text-muted); margin-top: 0.15rem; }
+    .db-payout-row .earning { font-weight: 800; color: var(--success); }
+
+    .db-star-rating { color: #f59e0b; letter-spacing: 2px; font-size: 1.1rem; }
+    .db-star-rating .empty { color: var(--dark5); }
+
+    .db-rating-breakdown {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .db-rating-row {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.8rem;
+    }
+
+    .db-rating-row .star-label { color: var(--text-muted); width: 30px; flex-shrink: 0; }
+
+    .db-rating-bar-wrap {
+      flex: 1;
+      background: var(--dark4);
+      border-radius: 50px;
+      height: 6px;
+      overflow: hidden;
+    }
+
+    .db-rating-bar-fill {
+      height: 100%;
+      background: #f59e0b;
+      border-radius: 50px;
+    }
+
+    .db-rating-row .count { color: var(--text-muted); width: 20px; text-align: right; flex-shrink: 0; }
+
+    .db-review-item {
+      padding: 1.2rem 1.5rem;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+    }
+
+    .db-review-item:last-child { border-bottom: none; }
+
+    .db-review-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.4rem;
+    }
+
+    .db-reviewer {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .db-reviewer-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--dark4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text-soft);
+    }
+
+    .db-reviewer-name {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--white);
+    }
+
+    .db-review-text {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin-top: 0.35rem;
+    }
+
+    .db-review-date { font-size: 0.72rem; color: var(--text-muted); }
+
+    .db-bike-specs-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.75rem;
+    }
+
+    .db-bike-spec-item {
+      background: var(--dark3);
+      border-radius: 10px;
+      padding: 0.8rem 1rem;
+    }
+
+    .db-bike-spec-item .spec-label {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 0.2rem;
+    }
+
+    .db-bike-spec-item .spec-value {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--white);
+    }
+
+    .db-doc-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .db-doc-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--dark3);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.75rem 1rem;
+    }
+
+    .db-doc-item .doc-left {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.85rem;
+      color: var(--text);
+    }
+
+    .db-doc-badge {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 0.2rem 0.55rem;
+      border-radius: 50px;
+    }
+
+    .db-doc-badge.verified  { background: rgba(34,197,94,0.15);  color: var(--success); }
+    .db-doc-badge.pending   { background: rgba(245,158,11,0.15);  color: var(--warning); }
+    .db-doc-badge.required  { background: rgba(239,68,68,0.12);   color: var(--danger); }
+
+    .db-availability-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 0.4rem;
+      margin-top: 0.5rem;
+    }
+
+    .db-day-btn {
+      background: var(--dark3);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      border-radius: 8px;
+      padding: 0.45rem 0;
+      font-size: 0.7rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s;
+    }
+
+    .db-day-btn.on {
+      background: rgba(232,70,10,0.15);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .db-route-display {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.88rem;
+      color: var(--text);
+    }
+
+    .db-route-display .arrow { color: var(--primary); font-weight: 700; }
+
+    .db-map-placeholder {
+      background: var(--dark3);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      height: 140px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      margin-top: 1rem;
+    }
+
+    @media (max-width: 900px) {
+      .db-earnings-grid { grid-template-columns: repeat(2,1fr); }
+      .db-bike-specs-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 500px) {
+      .db-earnings-grid { grid-template-columns: 1fr; }
+      .db-availability-grid { grid-template-columns: repeat(4,1fr); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== SIDEBAR ===== -->
+  <aside class="db-sidebar" id="dbSidebar">
+    <div class="db-sidebar-logo">
+      <span class="logo-icon">🏍️</span>
+      <span class="logo-text">MotoBook</span>
+      <span class="logo-badge rider">Rider</span>
+    </div>
+
+    <div class="db-user-card">
+      <div class="db-user-avatar" id="sidebarAvatar">?</div>
+      <div class="db-user-info">
+        <div class="db-user-name" id="sidebarName">Loading…</div>
+        <div class="db-user-role" style="color:#3b82f6">Rider</div>
+      </div>
+    </div>
+
+    <nav class="db-nav">
+      <div class="db-nav-section-label">Menu</div>
+      <button class="db-nav-item active" data-section="overview" onclick="showSection('overview',this)">
+        <span class="db-nav-icon">🏠</span> Overview
+      </button>
+      <button class="db-nav-item" data-section="offer" onclick="showSection('offer',this)">
+        <span class="db-nav-icon">➕</span> Offer a Ride
+      </button>
+      <button class="db-nav-item" data-section="rides" onclick="showSection('rides',this)">
+        <span class="db-nav-icon">🗂️</span> My Rides
+        <span class="db-nav-badge" id="ridesBadge" style="display:none">0</span>
+      </button>
+      <button class="db-nav-item" data-section="earnings" onclick="showSection('earnings',this)">
+        <span class="db-nav-icon">💰</span> Earnings
+      </button>
+      <button class="db-nav-item" data-section="mybike" onclick="showSection('mybike',this)">
+        <span class="db-nav-icon">🏍️</span> My Bike
+      </button>
+      <button class="db-nav-item" data-section="ratings" onclick="showSection('ratings',this)">
+        <span class="db-nav-icon">⭐</span> Ratings &amp; Reviews
+      </button>
+
+      <div class="db-nav-section-label" style="margin-top:0.8rem">Other</div>
+      <button class="db-nav-item" data-section="profile" onclick="showSection('profile',this)">
+        <span class="db-nav-icon">👤</span> My Profile
+      </button>
+      <button class="db-nav-item" data-section="notifications" onclick="showSection('notifications',this)">
+        <span class="db-nav-icon">🔔</span> Notifications
+        <span class="db-nav-badge" id="notifBadge" style="display:none">0</span>
+      </button>
+      <button class="db-nav-item" onclick="window.open('contact.html','_blank')">
+        <span class="db-nav-icon">💬</span> Support
+      </button>
+    </nav>
+
+    <div class="db-sidebar-footer">
+      <button class="db-logout-btn" onclick="doLogout()">
+        <span>🚪</span> Sign Out
+      </button>
+      <p style="font-size:0.7rem;color:#555;text-align:center;margin-top:0.75rem;line-height:1.4;">Made with ❤️ for the riding community by David Macharia .</p>
+    </div>
+  </aside>
+
+  <!-- ===== MAIN ===== -->
+  <div class="db-main">
+
+    <!-- TOP BAR -->
+    <header class="db-topbar">
+      <button class="db-mobile-menu-btn" onclick="toggleSidebar()">☰</button>
+      <span class="db-page-title" id="pageTitle">Dashboard</span>
+      <div class="db-topbar-right">
+        <button class="db-online-toggle offline" id="statusToggleBtn" onclick="toggleOnlineStatus()" title="Toggle your availability">
+          <span class="dot"></span>
+          <span id="statusToggleLabel">Offline</span>
+        </button>
+        <button class="db-notif-btn" onclick="showSection('notifications',document.querySelector('[data-section=notifications]'))" title="Notifications">
+          🔔
+          <span class="db-notif-dot" id="topNotifDot" style="display:none"></span>
+        </button>
+        <div class="db-topbar-avatar" id="topbarAvatar" title="Profile" onclick="showSection('profile',document.querySelector('[data-section=profile]'))">?</div>
+      </div>
+    </header>
+
+    <main class="db-content">
+
+      <!-- ===== OVERVIEW ===== -->
+      <section class="db-section active" id="section-overview">
+
+        <!-- Status Bar -->
+        <div class="db-status-bar offline" id="riderStatusBar">
+          <div class="db-status-bar-left">
+            <span class="db-status-dot offline" id="statusDot"></span>
+            <span id="statusBarLabel">You are currently <strong>Offline</strong> — passengers cannot see you</span>
+          </div>
+          <button class="db-online-toggle offline" id="statusBarBtn" onclick="toggleOnlineStatus()">
+            <span class="dot"></span>
+            <span id="statusBarBtnLabel">Go Online</span>
+          </button>
+        </div>
+
+        <div class="db-welcome-banner">
+          <div class="db-welcome-text">
+            <h1 id="overviewGreeting">Welcome back! 👋</h1>
+            <p>Your rides, earnings, and passengers — all in one place.</p>
+          </div>
+          <div class="db-welcome-emoji">🏍️</div>
+          <button class="db-welcome-action" onclick="showSection('offer',document.querySelector('[data-section=offer]'))">+ Offer a Ride</button>
+        </div>
+
+        <div class="db-stats-grid">
+          <div class="db-stat-card">
+            <div class="db-stat-top">
+              <div class="db-stat-icon orange">🗂️</div>
+              <span class="db-stat-change na">Active</span>
+            </div>
+            <div class="db-stat-value" id="statActiveRides">0</div>
+            <div class="db-stat-label">Active Rides</div>
+          </div>
+          <div class="db-stat-card">
+            <div class="db-stat-top">
+              <div class="db-stat-icon green">💰</div>
+              <span class="db-stat-change up">+ this month</span>
+            </div>
+            <div class="db-stat-value" id="statEarnings">$0</div>
+            <div class="db-stat-label">Total Earnings</div>
+          </div>
+          <div class="db-stat-card">
+            <div class="db-stat-top">
+              <div class="db-stat-icon blue">🧑‍🤝‍🧑</div>
+              <span class="db-stat-change up">All time</span>
+            </div>
+            <div class="db-stat-value" id="statPassengers">0</div>
+            <div class="db-stat-label">Passengers Carried</div>
+          </div>
+          <div class="db-stat-card">
+            <div class="db-stat-top">
+              <div class="db-stat-icon yellow">⭐</div>
+              <span class="db-stat-change up">Avg rating</span>
+            </div>
+            <div class="db-stat-value" id="statRating">—</div>
+            <div class="db-stat-label">Rider Rating</div>
+          </div>
+        </div>
+
+        <div class="db-grid-2">
+          <!-- Upcoming ride -->
+          <div class="db-card">
+            <div class="db-card-header">
+              <span class="db-card-title">Upcoming Ride</span>
+              <button class="db-card-action" onclick="showSection('rides',document.querySelector('[data-section=rides]'))">View All</button>
+            </div>
+            <div class="db-card-body" id="upcomingRideBody">
+              <div class="db-empty">
+                <div class="empty-icon">🗓️</div>
+                <h3>No Upcoming Rides</h3>
+                <p>Offer a ride and it will appear here.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick actions -->
+          <div class="db-card">
+            <div class="db-card-header"><span class="db-card-title">Quick Actions</span></div>
+            <div class="db-card-body">
+              <div class="db-quick-actions">
+                <button class="db-quick-action-btn" onclick="showSection('offer',document.querySelector('[data-section=offer]'))">
+                  <div class="qicon orange">➕</div>
+                  <div>
+                    <div style="font-weight:700;color:var(--white)">Offer a Ride</div>
+                    <div style="font-size:0.75rem;color:var(--text-muted);font-weight:400">Set route, date & price</div>
+                  </div>
+                  <span class="arrow">›</span>
+                </button>
+                <button class="db-quick-action-btn" onclick="showSection('earnings',document.querySelector('[data-section=earnings]'))">
+                  <div class="qicon green">💰</div>
+                  <div>
+                    <div style="font-weight:700;color:var(--white)">View Earnings</div>
+                    <div style="font-size:0.75rem;color:var(--text-muted);font-weight:400">Track your income</div>
+                  </div>
+                  <span class="arrow">›</span>
+                </button>
+                <button class="db-quick-action-btn" onclick="showSection('mybike',document.querySelector('[data-section=mybike]'))">
+                  <div class="qicon blue">🏍️</div>
+                  <div>
+                    <div style="font-weight:700;color:var(--white)">Manage My Bike</div>
+                    <div style="font-size:0.75rem;color:var(--text-muted);font-weight:400">Edit specs & documents</div>
+                  </div>
+                  <span class="arrow">›</span>
+                </button>
+                <button class="db-quick-action-btn" onclick="showSection('ratings',document.querySelector('[data-section=ratings]'))">
+                  <div class="qicon yellow">⭐</div>
+                  <div>
+                    <div style="font-weight:700;color:var(--white)">Ratings &amp; Reviews</div>
+                    <div style="font-size:0.75rem;color:var(--text-muted);font-weight:400">See passenger feedback</div>
+                  </div>
+                  <span class="arrow">›</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent rides table -->
+        <div class="db-card">
+          <div class="db-card-header">
+            <span class="db-card-title">Recent Rides</span>
+            <button class="db-card-action" onclick="showSection('rides',document.querySelector('[data-section=rides]'))">View All</button>
+          </div>
+          <div class="db-table-wrap" id="recentRidesTable">
+            <div class="db-empty"><div class="empty-icon">🏍️</div><h3>No rides yet</h3><p>Your ride history will show here.</p></div>
+          </div>
+        </div>
+
+        <!-- Earnings chart placeholder -->
+        <div class="db-card" style="margin-top:1.5rem">
+          <div class="db-card-header">
+            <span class="db-card-title">💰 Earnings Overview</span>
+            <span id="earningsThisMonth" style="font-size:0.82rem;color:var(--success);font-weight:700"></span>
+          </div>
+          <div class="db-card-body">
+            <div style="display:flex;gap:1.5rem;flex-wrap:wrap;margin-bottom:1.2rem">
+              <div><div style="font-size:0.72rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:.8px;margin-bottom:.3rem">This Week</div><div style="font-size:1.3rem;font-weight:900;color:var(--white)" id="earningsWeek">$0</div></div>
+              <div><div style="font-size:0.72rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:.8px;margin-bottom:.3rem">This Month</div><div style="font-size:1.3rem;font-weight:900;color:var(--white)" id="earningsMonth">$0</div></div>
+              <div><div style="font-size:0.72rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:.8px;margin-bottom:.3rem">All Time</div><div style="font-size:1.3rem;font-weight:900;color:var(--primary)" id="earningsTotal2">$0</div></div>
+            </div>
+            <div style="display:flex;align-items:flex-end;gap:4px;height:80px" id="earningsBar">
+              <!-- filled by JS -->
+            </div>
+            <div style="display:flex;justify-content:space-between;font-size:0.68rem;color:var(--text-muted);margin-top:0.3rem" id="earningsBarLabels"></div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ===== OFFER A RIDE ===== -->
+      <section class="db-section" id="section-offer">
+        <div class="db-grid-2" style="align-items:start">
+          <div class="db-card">
+            <div class="db-card-header"><span class="db-card-title">➕ Offer a Ride</span></div>
+            <div class="db-card-body">
+              <form class="db-form" onsubmit="submitRide(event)">
+                <div class="db-form-row">
+                  <div class="db-field">
+                    <label>From (Departure)</label>
+                    <input type="text" id="offerFrom" placeholder="e.g. Downtown Depot" required />
+                  </div>
+                  <div class="db-field">
+                    <label>To (Destination)</label>
+                    <input type="text" id="offerTo" placeholder="e.g. Airport Terminal 2" required />
+                  </div>
+                </div>
+                <div class="db-form-row">
+                  <div class="db-field">
+                    <label>Departure Date</label>
+                    <input type="date" id="offerDate" required />
+                  </div>
+                  <div class="db-field">
+                    <label>Departure Time</label>
+                    <input type="time" id="offerTime" required />
+                  </div>
+                </div>
+                <div class="db-form-row">
+                  <div class="db-field">
+                    <label>Available Seats</label>
+                    <select id="offerSeats" required>
+                      <option value="">-- Seats --</option>
+                      <option value="1">1 seat</option>
+                      <option value="2">2 seats</option>
+                    </select>
+                  </div>
+                  <div class="db-field">
+                    <label>Price per Seat ($)</label>
+                    <input type="number" id="offerPrice" min="1" placeholder="e.g. 25" required />
+                  </div>
+                </div>
+                <div class="db-field">
+                  <label>Bike for this Ride</label>
+                  <select id="offerBike" required>
+                    <option value="">-- Select your bike --</option>
+                  </select>
+                </div>
+                <div class="db-field">
+                  <label>Ride Type</label>
+                  <select id="offerType">
+                    <option value="City Transfer">City Transfer</option>
+                    <option value="Airport Pickup">Airport Pickup</option>
+                    <option value="Day Trip">Day Trip</option>
+                    <option value="Long Distance">Long Distance</option>
+                    <option value="Custom Route">Custom Route</option>
+                  </select>
+                </div>
+                <div class="db-field">
+                  <label>Notes for Passengers <span style="color:var(--text-muted);font-weight:400">(optional)</span></label>
+                  <textarea id="offerNotes" placeholder="Any instructions, luggage limits, stops along the way…"></textarea>
+                </div>
+                <div class="db-form-actions">
+                  <button type="submit" class="db-btn-primary">Post Ride →</button>
+                  <button type="button" class="db-btn-outline" onclick="this.form.reset()">Clear</button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <!-- Tips sidebar -->
+          <div style="display:flex;flex-direction:column;gap:1.2rem">
+            <div class="db-card">
+              <div class="db-card-header"><span class="db-card-title">💡 Tips for Riders</span></div>
+              <div class="db-card-body" style="display:flex;flex-direction:column;gap:0.75rem">
+                <div style="font-size:0.82rem;color:var(--text-muted);display:flex;gap:0.6rem"><span>✅</span><span>Set a fair price based on distance — passengers compare listings</span></div>
+                <div style="font-size:0.82rem;color:var(--text-muted);display:flex;gap:0.6rem"><span>🏍️</span><span>Keep your bike docs up to date to stay verified</span></div>
+                <div style="font-size:0.82rem;color:var(--text-muted);display:flex;gap:0.6rem"><span>⭐</span><span>High-rated riders get priority placement in search results</span></div>
+                <div style="font-size:0.82rem;color:var(--text-muted);display:flex;gap:0.6rem"><span>📍</span><span>Be specific about pick-up & drop-off points</span></div>
+                <div style="font-size:0.82rem;color:var(--text-muted);display:flex;gap:0.6rem"><span>⏰</span><span>Punctuality is the #1 factor in passenger reviews</span></div>
+              </div>
+            </div>
+            <div class="db-card">
+              <div class="db-card-header"><span class="db-card-title">📊 Your Stats</span></div>
+              <div class="db-card-body" style="display:flex;flex-direction:column;gap:0.7rem">
+                <div style="display:flex;justify-content:space-between;font-size:0.84rem"><span style="color:var(--text-muted)">Total rides offered</span><span style="color:var(--white);font-weight:700" id="sideStatRides">0</span></div>
+                <div style="display:flex;justify-content:space-between;font-size:0.84rem"><span style="color:var(--text-muted)">Completion rate</span><span style="color:var(--success);font-weight:700" id="sideStatCompletion">— %</span></div>
+                <div style="display:flex;justify-content:space-between;font-size:0.84rem"><span style="color:var(--text-muted)">Avg rating</span><span style="color:#f59e0b;font-weight:700" id="sideStatRating">—</span></div>
+                <div style="display:flex;justify-content:space-between;font-size:0.84rem"><span style="color:var(--text-muted)">Total earnings</span><span style="color:var(--primary);font-weight:700" id="sideStatEarnings">$0</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== MY RIDES ===== -->
+      <section class="db-section" id="section-rides">
+        <div class="db-card">
+          <div class="db-card-header">
+            <span class="db-card-title">🗂️ My Rides</span>
+            <button class="db-card-action" onclick="showSection('offer',document.querySelector('[data-section=offer]'))">+ Offer Ride</button>
+          </div>
+          <div class="db-filter-bar">
+            <button class="db-filter-btn active" onclick="filterRidesTable('all',this)">All</button>
+            <button class="db-filter-btn" onclick="filterRidesTable('upcoming',this)">Upcoming</button>
+            <button class="db-filter-btn" onclick="filterRidesTable('active',this)">Active</button>
+            <button class="db-filter-btn" onclick="filterRidesTable('completed',this)">Completed</button>
+            <button class="db-filter-btn" onclick="filterRidesTable('cancelled',this)">Cancelled</button>
+          </div>
+          <div class="db-table-wrap" id="allRidesTable">
+            <div class="db-empty"><div class="empty-icon">🗂️</div><h3>No rides yet</h3><p>Post your first ride above.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== EARNINGS ===== -->
+      <section class="db-section" id="section-earnings">
+
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.2rem;flex-wrap:wrap;gap:.75rem">
+          <h2 style="font-size:1.1rem;font-weight:800;color:var(--white)">💰 Earnings</h2>
+          <button onclick="requestPayout()" style="background:linear-gradient(135deg,#16a34a,#15803d);color:#fff;border:none;border-radius:10px;padding:.6rem 1.3rem;font-size:.85rem;font-weight:700;cursor:pointer;font-family:inherit">💸 Request Payout</button>
+        </div>
+
+        <div class="db-earnings-grid">
+          <div class="db-earnings-card">
+            <h4>This Week</h4>
+            <div class="amount" id="eWeek">$0</div>
+            <div class="sub">From completed rides</div>
+          </div>
+          <div class="db-earnings-card">
+            <h4>This Month</h4>
+            <div class="amount" id="eMonth">$0</div>
+            <div class="sub" id="eMonthRides">0 rides</div>
+          </div>
+          <div class="db-earnings-card" style="background:linear-gradient(135deg,rgba(232,70,10,0.15),rgba(232,70,10,0.05));border-color:var(--primary-border)">
+            <h4>All Time</h4>
+            <div class="amount" style="color:var(--primary)" id="eTotal">$0</div>
+            <div class="sub" id="eTotalRides">0 rides completed</div>
+          </div>
+        </div>
+
+        <div class="db-grid-2">
+          <!-- Payout history -->
+          <div class="db-card">
+            <div class="db-card-header">
+              <span class="db-card-title">Payout History</span>
+            </div>
+            <div id="payoutList">
+              <div class="db-empty"><div class="empty-icon">💰</div><h3>No earnings yet</h3><p>Complete rides to earn.</p></div>
+            </div>
+          </div>
+
+          <!-- Payout settings -->
+          <div style="display:flex;flex-direction:column;gap:1.2rem">
+            <div class="db-card">
+              <div class="db-card-header"><span class="db-card-title">🏦 Payout Method</span></div>
+              <div class="db-card-body">
+                <form class="db-form" onsubmit="savePayoutMethod(event)">
+                  <div class="db-field">
+                    <label>Method</label>
+                    <select id="payoutMethod">
+                      <option value="Bank Transfer">Bank Transfer</option>
+                      <option value="PayPal">PayPal</option>
+                      <option value="Stripe">Stripe</option>
+                      <option value="Cash on Pickup">Cash on Pickup</option>
+                    </select>
+                  </div>
+                  <div class="db-field">
+                    <label>Account / Email</label>
+                    <input type="text" id="payoutAccount" placeholder="Account number or email" />
+                  </div>
+                  <div class="db-field">
+                    <label>Payout Frequency</label>
+                    <select id="payoutFreq">
+                      <option>Weekly</option>
+                      <option>Bi-Weekly</option>
+                      <option>Monthly</option>
+                      <option>On Request</option>
+                    </select>
+                  </div>
+                  <div class="db-form-actions">
+                    <button type="submit" class="db-btn-primary">Save Method</button>
+                    <span id="payoutSaveMsg" style="font-size:0.82rem;color:var(--success);display:none">✓ Saved!</span>
+                  </div>
+                </form>
+              </div>
+            </div>
+            <div class="db-card">
+              <div class="db-card-header"><span class="db-card-title">📈 Earnings Breakdown</span></div>
+              <div class="db-card-body" style="display:flex;flex-direction:column;gap:0.6rem">
+                <div style="display:flex;justify-content:space-between;font-size:0.84rem;padding:.35rem 0;border-bottom:1px solid rgba(255,255,255,0.05)"><span style="color:var(--text-muted)">Gross earnings</span><span style="color:var(--white);font-weight:700" id="grossEarnings">$0</span></div>
+                <div style="display:flex;justify-content:space-between;font-size:0.84rem;padding:.35rem 0;border-bottom:1px solid rgba(255,255,255,0.05)"><span style="color:var(--text-muted)">Platform fee (10%)</span><span style="color:var(--danger);font-weight:700" id="platformFee">-$0</span></div>
+                <div style="display:flex;justify-content:space-between;font-size:0.84rem;padding:.35rem 0"><span style="color:var(--text-soft);font-weight:700">Net payout</span><span style="color:var(--success);font-weight:800;font-size:1rem" id="netPayout">$0</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== MY BIKE ===== -->
+      <section class="db-section" id="section-mybike">
+        <div class="db-grid-2" style="align-items:start">
+          <div style="display:flex;flex-direction:column;gap:1.5rem">
+
+            <!-- Bike details form -->
+            <div class="db-card">
+              <div class="db-card-header"><span class="db-card-title">🏍️ Bike Details</span></div>
+              <div class="db-card-body">
+                <form class="db-form" onsubmit="saveBike(event)">
+                  <div class="db-form-row">
+                    <div class="db-field">
+                      <label>Make</label>
+                      <input type="text" id="bikeMake" placeholder="e.g. Honda" />
+                    </div>
+                    <div class="db-field">
+                      <label>Model</label>
+                      <input type="text" id="bikeModel" placeholder="e.g. CB500F" />
+                    </div>
+                  </div>
+                  <div class="db-form-row">
+                    <div class="db-field">
+                      <label>Year</label>
+                      <input type="number" id="bikeYear" placeholder="e.g. 2022" min="1990" max="2030" />
+                    </div>
+                    <div class="db-field">
+                      <label>Colour</label>
+                      <input type="text" id="bikeColour" placeholder="e.g. Matte Black" />
+                    </div>
+                  </div>
+                  <div class="db-form-row">
+                    <div class="db-field">
+                      <label>Engine (cc)</label>
+                      <input type="number" id="bikeCC" placeholder="e.g. 471" />
+                    </div>
+                    <div class="db-field">
+                      <label>Plate Number</label>
+                      <input type="text" id="bikePlate" placeholder="e.g. AB-1234" />
+                    </div>
+                  </div>
+                  <div class="db-field">
+                    <label>Category</label>
+                    <select id="bikeCategory">
+                      <option>Naked Sport</option>
+                      <option>Adventure</option>
+                      <option>Cruiser</option>
+                      <option>Sport / Supersport</option>
+                      <option>Touring</option>
+                      <option>Scooter</option>
+                      <option>Off-Road</option>
+                    </select>
+                  </div>
+                  <div class="db-field">
+                    <label>Description <span style="color:var(--text-muted);font-weight:400">(shown to passengers)</span></label>
+                    <textarea id="bikeDesc" placeholder="Tell passengers about your bike…"></textarea>
+                  </div>
+                  <div class="db-form-actions">
+                    <button type="submit" class="db-btn-primary">Save Bike</button>
+                    <span id="bikeSaveMsg" style="font-size:0.82rem;color:var(--success);display:none">✓ Saved!</span>
+                  </div>
+                </form>
+              </div>
+            </div>
+
+            <!-- Bike spec preview -->
+            <div class="db-card" id="bikePreviewCard" style="display:none">
+              <div class="db-card-header"><span class="db-card-title">Bike Preview</span></div>
+              <div class="db-card-body">
+                <div class="db-bike-specs-grid" id="bikeSpecsGrid"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Documents & Availability -->
+          <div style="display:flex;flex-direction:column;gap:1.5rem">
+            <div class="db-card">
+              <div class="db-card-header"><span class="db-card-title">📄 Documents</span></div>
+              <div class="db-card-body">
+                <div class="db-doc-list">
+                  <div class="db-doc-item">
+                    <div class="doc-left"><span>📋</span> Vehicle Registration</div>
+                    <span class="db-doc-badge verified">✓ Verified</span>
+                  </div>
+                  <div class="db-doc-item">
+                    <div class="doc-left"><span>🛡️</span> Insurance Certificate</div>
+                    <span class="db-doc-badge verified">✓ Verified</span>
+                  </div>
+                  <div class="db-doc-item">
+                    <div class="doc-left"><span>🪪</span> Rider's Licence</div>
+                    <span class="db-doc-badge pending">⏳ Pending</span>
+                  </div>
+                  <div class="db-doc-item">
+                    <div class="doc-left"><span>🔍</span> Vehicle Inspection</div>
+                    <span class="db-doc-badge required">! Upload Required</span>
+                  </div>
+                </div>
+                <input type="file" id="docUploadInput" accept=".pdf,.jpg,.jpeg,.png" style="display:none" onchange="handleDocUpload(event)" />
+                <button class="db-btn-outline" style="margin-top:1rem;width:100%;font-size:0.82rem" onclick="document.getElementById('docUploadInput').click()">+ Upload Document</button>
+                <span id="docUploadMsg" style="font-size:0.78rem;color:var(--success);display:none;margin-top:0.5rem"></span>
+              </div>
+            </div>
+
+            <div class="db-card">
+              <div class="db-card-header">
+                <span class="db-card-title">📅 Availability</span>
+              </div>
+              <div class="db-card-body">
+                <p style="font-size:0.8rem;color:var(--text-muted);margin-bottom:0.75rem">Toggle the days you are available to ride:</p>
+                <div class="db-availability-grid" id="availGrid">
+                  <!-- filled by JS -->
+                </div>
+                <button class="db-btn-primary" style="margin-top:1rem;width:100%;font-size:0.82rem" onclick="saveAvailability()">Save Availability</button>
+                <span id="availSaveMsg" style="font-size:0.78rem;color:var(--success);display:none;margin-top:0.5rem">✓ Availability saved!</span>
+              </div>
+            </div>
+
+            <div class="db-card">
+              <div class="db-card-header"><span class="db-card-title">🗺️ Service Area</span></div>
+              <div class="db-card-body">
+                <div class="db-field">
+                  <label>Primary City / Zone</label>
+                  <input type="text" id="serviceCity" placeholder="e.g. Motor City" />
+                </div>
+                <div class="db-field" style="margin-top:0.8rem">
+                  <label>Max Radius (km)</label>
+                  <input type="number" id="serviceRadius" placeholder="e.g. 50" min="1" max="500" />
+                </div>
+                <div class="db-map-placeholder">
+                  <span style="font-size:2rem">🗺️</span>
+                  <span>Interactive map — coming soon</span>
+                </div>
+                <button class="db-btn-primary" style="margin-top:1rem;width:100%;font-size:0.82rem" onclick="saveServiceArea()">Save Area</button>
+                <span id="areaSaveMsg" style="font-size:0.78rem;color:var(--success);display:none;margin-top:0.5rem">✓ Area saved!</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== RATINGS & REVIEWS ===== -->
+      <section class="db-section" id="section-ratings">
+        <div class="db-grid-2" style="align-items:start">
+
+          <!-- Overall rating -->
+          <div style="display:flex;flex-direction:column;gap:1.5rem">
+            <div class="db-card">
+              <div class="db-card-header"><span class="db-card-title">⭐ Overall Rating</span></div>
+              <div class="db-card-body">
+                <div style="display:flex;align-items:center;gap:1.5rem;margin-bottom:1.5rem">
+                  <div style="text-align:center">
+                    <div style="font-size:3.5rem;font-weight:900;color:var(--white);line-height:1" id="bigRating">—</div>
+                    <div class="db-star-rating" id="bigStars" style="margin:.35rem 0">——</div>
+                    <div style="font-size:0.75rem;color:var(--text-muted)" id="ratingCount">0 reviews</div>
+                  </div>
+                  <div class="db-rating-breakdown" style="flex:1" id="ratingBreakdown"></div>
+                </div>
+                <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:0.75rem" id="categoryRatings">
+                  <!-- filled by JS -->
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Reviews list -->
+          <div class="db-card">
+            <div class="db-card-header">
+              <span class="db-card-title">Passenger Reviews</span>
+              <span style="font-size:0.75rem;color:var(--text-muted)" id="reviewCountLabel"></span>
+            </div>
+            <div style="display:flex;gap:0.4rem;flex-wrap:wrap;padding:.75rem 1rem;border-bottom:1px solid var(--border)">
+              <button class="db-filter-btn active" onclick="filterReviews('all',this)">All</button>
+              <button class="db-filter-btn" onclick="filterReviews(5,this)">⭐ 5</button>
+              <button class="db-filter-btn" onclick="filterReviews(4,this)">⭐ 4</button>
+              <button class="db-filter-btn" onclick="filterReviews(3,this)">⭐ 3</button>
+            </div>
+            <div id="reviewsList"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== PROFILE ===== -->
+      <section class="db-section" id="section-profile">
+        <div class="db-card">
+          <div class="db-profile-header">
+            <div class="db-profile-avatar-lg" id="profileAvatarLg">?</div>
+            <div class="db-profile-info">
+              <h2 id="profileFullName">—</h2>
+              <p id="profileEmail" style="color:var(--text-muted)">—</p>
+              <div class="db-profile-meta">
+                <span>🏍️ Rider</span>
+                <span id="profileJoinDate">📅 Joined —</span>
+                <span id="profileRidesCount">🗂️ 0 rides</span>
+                <span id="profileRating">⭐ —</span>
+              </div>
+            </div>
+          </div>
+          <div class="db-card-body" style="max-width:680px">
+            <h3 style="font-size:0.9rem;font-weight:700;color:var(--white);margin-bottom:1.2rem">Edit Profile</h3>
+            <form class="db-form" onsubmit="saveProfile(event)">
+              <div class="db-form-row">
+                <div class="db-field"><label>First Name</label><input type="text" id="pfFirst" placeholder="Jane" required /></div>
+                <div class="db-field"><label>Last Name</label><input type="text" id="pfLast" placeholder="Doe" required /></div>
+              </div>
+              <div class="db-form-row">
+                <div class="db-field"><label>Email Address</label><input type="email" id="pfEmail" placeholder="you@example.com" required /></div>
+                <div class="db-field"><label>Phone Number</label><input type="tel" id="pfPhone" placeholder="+1 (555) 000-0000" /></div>
+              </div>
+              <div class="db-field">
+                <label>Bio <span style="color:var(--text-muted);font-weight:400">(shown to passengers)</span></label>
+                <textarea id="pfBio" placeholder="Tell passengers about yourself and your riding style…"></textarea>
+              </div>
+              <div class="db-form-row">
+                <div class="db-field"><label>Years of Experience</label><input type="number" id="pfExp" placeholder="e.g. 5" min="0" max="60" /></div>
+                <div class="db-field"><label>Language(s) Spoken</label><input type="text" id="pfLang" placeholder="e.g. English, Spanish" /></div>
+              </div>
+              <hr style="border:none;border-top:1px solid var(--border);margin:0.5rem 0" />
+              <h3 style="font-size:0.9rem;font-weight:700;color:var(--white);margin-bottom:0.5rem">Change Password</h3>
+              <div class="db-form-row">
+                <div class="db-field"><label>New Password</label><input type="password" id="pfNewPwd" placeholder="••••••••" minlength="8" /></div>
+                <div class="db-field"><label>Confirm Password</label><input type="password" id="pfConfirmPwd" placeholder="••••••••" minlength="8" /></div>
+              </div>
+              <div class="db-form-actions">
+                <button type="submit" class="db-btn-primary">Save Changes</button>
+                <span id="profileSaveMsg" style="font-size:0.82rem;color:var(--success);display:none">✓ Saved!</span>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== NOTIFICATIONS ===== -->
+      <section class="db-section" id="section-notifications">
+        <div class="db-card">
+          <div class="db-card-header">
+            <span class="db-card-title">🔔 Notifications</span>
+            <button class="db-card-action" onclick="markAllRead()">Mark all as read</button>
+          </div>
+          <div class="db-notif-list" id="notifList">
+            <div class="db-empty"><div class="empty-icon">🔔</div><h3>All caught up!</h3><p>No notifications right now.</p></div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ===== RIDE POSTED MODAL ===== -->
+  <div id="rideModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.75);backdrop-filter:blur(6px);z-index:500;align-items:center;justify-content:center;padding:1.5rem">
+    <div style="background:var(--dark2);border:1px solid var(--border);border-radius:20px;padding:2.5rem 2rem;width:100%;max-width:420px;text-align:center;animation:dbFadeIn .25s ease">
+      <div style="font-size:3.5rem;margin-bottom:1rem">🏍️</div>
+      <h2 style="font-size:1.4rem;font-weight:900;color:var(--white);margin-bottom:0.75rem">Ride Posted!</h2>
+      <p id="rideModalMsg" style="font-size:0.88rem;color:var(--text-muted);line-height:1.6;margin-bottom:2rem"></p>
+      <div style="display:flex;gap:0.75rem;justify-content:center">
+        <button onclick="closeRideModal();showSection('overview',document.querySelector('[data-section=overview]'))" style="background:var(--dark3);border:1px solid var(--border);color:var(--text);border-radius:10px;padding:0.65rem 1.3rem;font-size:0.88rem;font-weight:600;cursor:pointer;font-family:inherit">Back to Dashboard</button>
+        <button onclick="showSection('rides',document.querySelector('[data-section=rides]'));closeRideModal()" style="background:var(--primary);color:#fff;border:none;border-radius:10px;padding:0.65rem 1.3rem;font-size:0.88rem;font-weight:700;cursor:pointer;font-family:inherit">View Rides →</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+  // ===== AUTH GUARD =====
+  const user = JSON.parse(localStorage.getItem('mbCurrentUser') || 'null');
+  if (!user || user.role !== 'rider') {
+    window.location.href = 'index.html';
+  }
+
+  // ===== HELPERS =====
+  function getUser()  { return JSON.parse(localStorage.getItem('mbCurrentUser') || 'null'); }
+  function fmtDate(s) { return new Date(s).toLocaleDateString('en-US',{year:'numeric',month:'short',day:'numeric'}); }
+  function genRef()   { return 'RD-'+Math.random().toString(36).substring(2,8).toUpperCase(); }
+  function cap1(s)    { return s ? s[0].toUpperCase()+s.slice(1) : s; }
+
+  function saveUser(u) {
+    const users = JSON.parse(localStorage.getItem('mbUsers') || '[]');
+    const idx = users.findIndex(x => x.id === u.id);
+    if (idx > -1) users[idx] = u;
+    localStorage.setItem('mbUsers', JSON.stringify(users));
+    localStorage.setItem('mbCurrentUser', JSON.stringify(u));
+  }
+
+  // ===== SEED DEMO RIDES =====
+  function seedDemoRides(u) {
+    if (u.rides && u.rides.length > 0) return u;
+    const now = new Date();
+    const d = n => { const x = new Date(now); x.setDate(x.getDate()+n); return x.toISOString().split('T')[0]; };
+    u.rides = [
+      { ref:genRef(), from:'Downtown Depot', to:'Airport Terminal 2', date:d(2), time:'08:00', seats:1, price:30, bike:'Honda CB500F', type:'Airport Pickup', status:'upcoming', passengers:0, earnings:0, notes:'' },
+      { ref:genRef(), from:'North Station', to:'South Hub', date:d(-5), time:'14:00', seats:2, price:25, bike:'Yamaha MT-07', type:'City Transfer', status:'completed', passengers:2, earnings:50, notes:'' },
+      { ref:genRef(), from:'Motor City Centre', to:'Lakeside Park', date:d(-15), time:'09:30', seats:1, price:40, bike:'Honda CB500F', type:'Day Trip', status:'completed', passengers:1, earnings:40, notes:'' },
+      { ref:genRef(), from:'Airport Terminal 2', to:'Downtown Depot', date:d(-22), time:'17:00', seats:2, price:30, bike:'Honda CB500F', type:'Airport Pickup', status:'completed', passengers:2, earnings:60, notes:'' }
+    ];
+    u.bike = { make:'Honda', model:'CB500F', year:'2022', colour:'Matte Black', cc:'471', plate:'MB-4821', category:'Naked Sport', desc:'Well-maintained commuter perfect for city rides.' };
+    u.availability = [true,true,false,true,true,true,false];
+    u.payout = { method:'Bank Transfer', account:'', freq:'Weekly' };
+    u.serviceCity = 'Motor City';
+    u.serviceRadius = '50';
+    u.riderExp = '3';
+    u.riderLang = 'English';
+    u.isOnline = false;
+    u.reviews = [
+      { reviewer:'Sara M.', rating:5, text:'Incredibly smooth ride, very punctual. Would definitely book again!', date:d(-5) },
+      { reviewer:'James T.', rating:5, text:'Professional, knew all the best routes. Great experience.', date:d(-15) },
+      { reviewer:'Priya K.', rating:4, text:'Good rider, comfortable trip. Bike was clean and well-kept.', date:d(-22) },
+      { reviewer:'Omar R.', rating:5, text:'Best moto-ride I\'ve had. Super friendly and safe.', date:d(-30) }
+    ];
+    u.notifications = [
+      { id:1, text:'Welcome to MotoBook Rider! Your account is live.', time:'Just now', read:false },
+      { id:2, text:'Upload your Vehicle Inspection to complete verification.', time:'2 min ago', read:false },
+      { id:3, text:'New passenger booked your Downtown → Airport ride!', time:'1 hour ago', read:false }
+    ];
+    saveUser(u);
+    return u;
+  }
+
+  // ===== INIT =====
+  let currentUser = getUser();
+  currentUser = seedDemoRides(currentUser);
+
+  function init() {
+    const u = currentUser;
+    const initials = (u.firstName[0]+u.lastName[0]).toUpperCase();
+    document.getElementById('sidebarAvatar').textContent = initials;
+    document.getElementById('sidebarName').textContent   = u.firstName+' '+u.lastName;
+    document.getElementById('topbarAvatar').textContent  = initials;
+
+    const hour = new Date().getHours();
+    const greet = hour<12?'Good morning':hour<17?'Good afternoon':'Good evening';
+    document.getElementById('overviewGreeting').textContent = greet+', '+u.firstName+'! 👋';
+
+    // Stats
+    const rides = u.rides || [];
+    const active    = rides.filter(r=>r.status==='upcoming'||r.status==='active');
+    const completed = rides.filter(r=>r.status==='completed');
+    const totalEarnings = completed.reduce((s,r)=>s+(r.earnings||0),0);
+    const totalPassengers = completed.reduce((s,r)=>s+(r.passengers||0),0);
+    const reviews = u.reviews || [];
+    const avgRating = reviews.length ? (reviews.reduce((s,r)=>s+r.rating,0)/reviews.length).toFixed(1) : null;
+
+    document.getElementById('statActiveRides').textContent  = active.length;
+    document.getElementById('statEarnings').textContent     = '$'+totalEarnings;
+    document.getElementById('statPassengers').textContent   = totalPassengers;
+    document.getElementById('statRating').textContent       = avgRating ? avgRating+' ★' : '—';
+
+    // Side stats (offer section)
+    document.getElementById('sideStatRides').textContent      = rides.length;
+    document.getElementById('sideStatEarnings').textContent   = '$'+totalEarnings;
+    document.getElementById('sideStatRating').textContent     = avgRating ? avgRating+' ★' : '—';
+    const compRate = rides.length ? Math.round((completed.length/rides.length)*100) : 0;
+    document.getElementById('sideStatCompletion').textContent = compRate+'%';
+
+    // Earnings sections
+    const now = new Date();
+    const weekAgo  = new Date(now); weekAgo.setDate(now.getDate()-7);
+    const monthAgo = new Date(now); monthAgo.setDate(now.getDate()-30);
+    const eWeek     = completed.filter(r=>new Date(r.date)>=weekAgo).reduce((s,r)=>s+(r.earnings||0),0);
+    const eMonth    = completed.filter(r=>new Date(r.date)>=monthAgo).reduce((s,r)=>s+(r.earnings||0),0);
+    const eMonthRides = completed.filter(r=>new Date(r.date)>=monthAgo).length;
+    const gross = totalEarnings;
+    const fee   = gross * 0.10;
+    const net   = gross - fee;
+
+    ['eWeek','earningsWeek'].forEach(id=>{ const el=document.getElementById(id); if(el) el.textContent='$'+eWeek; });
+    ['eMonth','earningsMonth'].forEach(id=>{ const el=document.getElementById(id); if(el) el.textContent='$'+eMonth; });
+    ['eTotal','earningsTotal2'].forEach(id=>{ const el=document.getElementById(id); if(el) el.textContent='$'+gross; });
+    const emr = document.getElementById('eMonthRides'); if(emr) emr.textContent=eMonthRides+' rides';
+    const etR = document.getElementById('eTotalRides'); if(etR) etR.textContent=completed.length+' rides completed';
+    const ge  = document.getElementById('grossEarnings'); if(ge) ge.textContent='$'+gross.toFixed(2);
+    const pf  = document.getElementById('platformFee');   if(pf) pf.textContent='-$'+fee.toFixed(2);
+    const np  = document.getElementById('netPayout');     if(np) np.textContent='$'+net.toFixed(2);
+    const ew  = document.getElementById('earningsWeek');  if(ew) ew.textContent='$'+eWeek;
+    const ems = document.getElementById('earningsThisMonth'); if(ems&&eMonth>0) ems.textContent='+$'+eMonth+' this month';
+
+    // Mini bar chart
+    buildEarningsBar(completed);
+
+    // Payout list
+    renderPayoutList(completed);
+
+    // Upcoming ride card
+    const upcoming = rides.find(r=>r.status==='upcoming'||r.status==='active');
+    if (upcoming) {
+      document.getElementById('upcomingRideBody').innerHTML =
+        '<div class="db-active-booking">'+
+        '<div class="db-booking-bike-row">'+
+          '<div class="db-booking-bike-icon">🏍️</div>'+
+          '<div class="db-booking-bike-info"><h4>'+upcoming.from+' → '+upcoming.to+'</h4><p>'+upcoming.bike+' · '+upcoming.type+'</p></div>'+
+          '<span class="db-status-badge '+upcoming.status+'" style="margin-left:auto">'+cap1(upcoming.status)+'</span>'+
+        '</div>'+
+        '<div class="db-booking-details">'+
+          '<div class="db-booking-detail"><div class="label">Date</div><div class="value">'+fmtDate(upcoming.date)+'</div></div>'+
+          '<div class="db-booking-detail"><div class="label">Time</div><div class="value">'+upcoming.time+'</div></div>'+
+          '<div class="db-booking-detail"><div class="label">Seats</div><div class="value">'+upcoming.seats+'</div></div>'+
+          '<div class="db-booking-detail"><div class="label">Price/Seat</div><div class="value" style="color:var(--primary)">$'+upcoming.price+'</div></div>'+
+        '</div>'+
+        '<div style="font-size:0.75rem;color:var(--text-muted)">Ref: <span style="font-family:monospace">'+upcoming.ref+'</span></div>'+
+        '</div>';
+    }
+
+    // Recent rides table
+    renderRidesTable('recentRidesTable', rides.slice(-5).reverse(), true);
+    renderRidesTable('allRidesTable', rides.slice().reverse(), false);
+
+    // Ratings
+    renderRatings(reviews);
+    renderReviews(reviews, true);
+    const lbl = document.getElementById('reviewCountLabel');
+    if (lbl) lbl.textContent = reviews.length+' review'+(reviews.length!==1?'s':'');
+
+    // Status toggle
+    renderStatusToggle();
+
+    // Profile
+    document.getElementById('profileAvatarLg').textContent    = initials;
+    document.getElementById('profileFullName').textContent    = u.firstName+' '+u.lastName;
+    document.getElementById('profileEmail').textContent       = u.email;
+    document.getElementById('profileJoinDate').textContent    = '📅 Joined '+fmtDate(u.joinDate);
+    document.getElementById('profileRidesCount').textContent  = '🗂️ '+rides.length+' rides';
+    document.getElementById('profileRating').textContent      = avgRating ? '⭐ '+avgRating : '⭐ —';
+    document.getElementById('pfFirst').value = u.firstName||'';
+    document.getElementById('pfLast').value  = u.lastName||'';
+    document.getElementById('pfEmail').value = u.email||'';
+    document.getElementById('pfPhone').value = u.phone||'';
+    document.getElementById('pfBio').value   = u.bio||'';
+    document.getElementById('pfExp').value   = u.riderExp||'';
+    document.getElementById('pfLang').value  = u.riderLang||'';
+
+    // Bike form
+    const b = u.bike || {};
+    document.getElementById('bikeMake').value     = b.make||'';
+    document.getElementById('bikeModel').value    = b.model||'';
+    document.getElementById('bikeYear').value     = b.year||'';
+    document.getElementById('bikeColour').value   = b.colour||'';
+    document.getElementById('bikeCC').value       = b.cc||'';
+    document.getElementById('bikePlate').value    = b.plate||'';
+    document.getElementById('bikeDesc').value     = b.desc||'';
+    if (b.category) document.getElementById('bikeCategory').value = b.category;
+    if (b.make) renderBikePreview(b);
+
+    // Bike dropdown in offer form
+    const sel = document.getElementById('offerBike');
+    sel.innerHTML = '<option value="">-- Select your bike --</option>';
+    if (b.make && b.model) sel.innerHTML += '<option value="'+b.make+' '+b.model+'">'+b.make+' '+b.model+(b.year?' ('+b.year+')':'')+'</option>';
+    sel.innerHTML += '<option value="Other">Other / Not listed</option>';
+    if (b.make && b.model) sel.value = b.make+' '+b.model;
+
+    // Availability
+    buildAvailabilityGrid(u.availability || [true,true,true,true,true,false,false]);
+
+    // Payout settings
+    const py = u.payout || {};
+    if (py.method)  document.getElementById('payoutMethod').value  = py.method;
+    if (py.account) document.getElementById('payoutAccount').value = py.account;
+    if (py.freq)    document.getElementById('payoutFreq').value    = py.freq;
+
+    // Service area
+    document.getElementById('serviceCity').value   = u.serviceCity||'';
+    document.getElementById('serviceRadius').value = u.serviceRadius||'';
+
+    // Min date for offer
+    document.getElementById('offerDate').min = new Date().toISOString().split('T')[0];
+
+    // Notifications
+    renderNotifications();
+    showNotifBadge();
+
+    // Rides badge
+    const nb2 = document.getElementById('ridesBadge');
+    if (active.length>0) { nb2.textContent=active.length; nb2.style.display=''; }
+    else nb2.style.display='none';
+  }
+
+  // ===== RENDER RIDES TABLE =====
+  function renderRidesTable(containerId, rides, compact) {
+    const el = document.getElementById(containerId);
+    if (!rides || rides.length === 0) {
+      el.innerHTML = '<div class="db-empty"><div class="empty-icon">🗂️</div><h3>No rides yet</h3><p>Post your first ride.</p></div>';
+      return;
+    }
+    let html = '<table class="db-table"><thead><tr>'+
+      '<th>Reference</th><th>Route</th>'+
+      (compact ? '' : '<th>Date</th><th>Time</th>')+
+      '<th>Bike</th><th>Seats</th><th>Price</th>'+(compact?'':'<th>Earned</th>')+'<th>Status</th>'+
+      (compact?'':'<th>Actions</th>')+
+      '</tr></thead><tbody>';
+    rides.forEach(r=>{
+      let actions = '';
+      if (!compact) {
+        if (r.status === 'upcoming') {
+          actions = '<button onclick="activateRide(\''+r.ref+'\')" style="background:rgba(59,130,246,0.15);color:#3b82f6;border:1px solid rgba(59,130,246,0.3);border-radius:6px;padding:.25rem .6rem;font-size:.72rem;font-weight:700;cursor:pointer;font-family:inherit;margin-right:.3rem">▶ Start</button>'+
+                    '<button onclick="cancelRide(\''+r.ref+'\')" style="background:rgba(239,68,68,0.1);color:var(--danger);border:1px solid rgba(239,68,68,0.25);border-radius:6px;padding:.25rem .6rem;font-size:.72rem;font-weight:700;cursor:pointer;font-family:inherit">✕ Cancel</button>';
+        } else if (r.status === 'active') {
+          actions = '<button onclick="completeRide(\''+r.ref+'\')" style="background:rgba(34,197,94,0.15);color:var(--success);border:1px solid rgba(34,197,94,0.3);border-radius:6px;padding:.25rem .6rem;font-size:.72rem;font-weight:700;cursor:pointer;font-family:inherit">✓ Complete</button>';
+        } else {
+          actions = '<span style="font-size:.75rem;color:var(--text-muted)">—</span>';
+        }
+      }
+      html += '<tr data-status="'+r.status+'">'+
+        '<td><span class="ref-code">'+r.ref+'</span></td>'+
+        '<td><span class="bike-name">'+r.from+'</span><span style="color:var(--primary);margin:0 .3rem">→</span><span style="font-size:.82rem;color:var(--text-muted)">'+r.to+'</span></td>'+
+        (compact? '' : '<td style="font-size:.8rem">'+fmtDate(r.date)+'</td><td style="font-size:.8rem;color:var(--text-muted)">'+r.time+'</td>')+
+        '<td style="font-size:.8rem;color:var(--text-muted)">'+r.bike+'</td>'+
+        '<td>'+r.seats+'</td>'+
+        '<td style="font-weight:600">$'+r.price+'</td>'+
+        (compact? '' : '<td style="font-weight:700;color:var(--success)">'+(r.earnings?'$'+r.earnings:'—')+'</td>')+
+        '<td><span class="db-status-badge '+r.status+'">'+cap1(r.status)+'</span></td>'+
+        (compact?'':'<td>'+actions+'</td>')+
+        '</tr>';
+    });
+    html += '</tbody></table>';
+    el.innerHTML = html;
+  }
+
+  // ===== RIDE STATUS MANAGEMENT =====
+  function cancelRide(ref) {
+    if (!confirm('Are you sure you want to cancel this ride?')) return;
+    const ride = (currentUser.rides||[]).find(r=>r.ref===ref);
+    if (!ride) return;
+    ride.status = 'cancelled';
+    currentUser.notifications = currentUser.notifications||[];
+    currentUser.notifications.push({ id:Date.now(), text:'Your ride '+ride.from+' → '+ride.to+' on '+fmtDate(ride.date)+' has been cancelled.', time:'Just now', read:false });
+    saveUser(currentUser);
+    init();
+    showNotifBadge();
+  }
+
+  function activateRide(ref) {
+    const ride = (currentUser.rides||[]).find(r=>r.ref===ref);
+    if (!ride) return;
+    ride.status = 'active';
+    currentUser.notifications = currentUser.notifications||[];
+    currentUser.notifications.push({ id:Date.now(), text:'Your ride '+ride.from+' → '+ride.to+' is now Active. Safe riding!', time:'Just now', read:false });
+    saveUser(currentUser);
+    init();
+    showNotifBadge();
+  }
+
+  function completeRide(ref) {
+    const ride = (currentUser.rides||[]).find(r=>r.ref===ref);
+    if (!ride) return;
+    const earnedPerSeat = ride.price || 0;
+    ride.status = 'completed';
+    ride.passengers = ride.seats;
+    ride.earnings   = earnedPerSeat * ride.seats;
+    currentUser.notifications = currentUser.notifications||[];
+    currentUser.notifications.push({ id:Date.now(), text:'Ride '+ride.from+' → '+ride.to+' completed! You earned $'+ride.earnings+'.', time:'Just now', read:false });
+    saveUser(currentUser);
+    init();
+    showNotifBadge();
+  }
+
+  function showNotifBadge() {
+    const unread = (currentUser.notifications||[]).filter(n=>!n.read).length;
+    const nb = document.getElementById('notifBadge');
+    const td = document.getElementById('topNotifDot');
+    if (unread>0) { nb.textContent=unread; nb.style.display=''; td.style.display=''; }
+    else { nb.style.display='none'; td.style.display='none'; }
+  }
+
+  // ===== FILTER RIDES TABLE =====
+  function filterRidesTable(status, btn) {
+    document.querySelectorAll('#section-rides .db-filter-btn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    const filtered = status==='all'
+      ? (currentUser.rides||[]).slice().reverse()
+      : (currentUser.rides||[]).filter(r=>r.status===status).slice().reverse();
+    renderRidesTable('allRidesTable', filtered, false);
+  }
+
+  // ===== SUBMIT RIDE =====
+  function submitRide(e) {
+    e.preventDefault();
+    const ref = genRef();
+    const ride = {
+      ref, from:document.getElementById('offerFrom').value.trim(),
+      to:document.getElementById('offerTo').value.trim(),
+      date:document.getElementById('offerDate').value,
+      time:document.getElementById('offerTime').value,
+      seats:parseInt(document.getElementById('offerSeats').value),
+      price:parseFloat(document.getElementById('offerPrice').value),
+      bike:document.getElementById('offerBike').value,
+      type:document.getElementById('offerType').value,
+      notes:document.getElementById('offerNotes').value,
+      status:'upcoming', passengers:0, earnings:0,
+      postedAt:new Date().toISOString()
+    };
+    currentUser.rides = currentUser.rides || [];
+    currentUser.rides.push(ride);
+    currentUser.notifications = currentUser.notifications || [];
+    currentUser.notifications.push({ id:Date.now(), text:'Your ride '+ride.from+' → '+ride.to+' on '+fmtDate(ride.date)+' is now live!', time:'Just now', read:false });
+    saveUser(currentUser);
+
+    document.getElementById('rideModalMsg').innerHTML =
+      'Your ride from <strong>'+ride.from+'</strong> to <strong>'+ride.to+'</strong> on <strong>'+fmtDate(ride.date)+' at '+ride.time+'</strong> is now live.<br/><br/>'+
+      '<strong>'+ride.seats+' seat(s)</strong> available at <strong style="color:var(--primary)">$'+ride.price+'/seat</strong>.<br/>'+
+      '<span style="font-size:.78rem;font-family:monospace;color:var(--text-muted)">Ref: '+ref+'</span>';
+
+    document.getElementById('rideModal').style.display = 'flex';
+    e.target.reset();
+    init();
+  }
+
+  function closeRideModal() { document.getElementById('rideModal').style.display='none'; }
+
+  // ===== EARNINGS BAR =====
+  function buildEarningsBar(completed) {
+    const bar = document.getElementById('earningsBar');
+    const labels = document.getElementById('earningsBarLabels');
+    if (!bar) return;
+    const weeks = [];
+    for (let i=6;i>=0;i--) {
+      const d = new Date(); d.setDate(d.getDate()-i*7);
+      const end = new Date(d); end.setDate(end.getDate()+7);
+      const val = completed.filter(r=>{ const rd=new Date(r.date); return rd>=d&&rd<end; }).reduce((s,r)=>s+(r.earnings||0),0);
+      const label = d.toLocaleDateString('en-US',{month:'short',day:'numeric'});
+      weeks.push({val,label});
+    }
+    const max = Math.max(...weeks.map(w=>w.val), 1);
+    bar.innerHTML = weeks.map(w=>{
+      const h = Math.max(Math.round((w.val/max)*72),2);
+      return '<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:80px">'+
+        '<div style="width:100%;max-width:32px;height:'+h+'px;background:linear-gradient(180deg,var(--primary),rgba(232,70,10,.4));border-radius:4px 4px 0 0;transition:height .5s ease" title="$'+w.val+'"></div>'+
+      '</div>';
+    }).join('');
+    labels.innerHTML = weeks.map(w=>'<span>'+w.label+'</span>').join('');
+  }
+
+  // ===== PAYOUT LIST =====
+  function renderPayoutList(completed) {
+    const el = document.getElementById('payoutList');
+    if (!el) return;
+    if (!completed.length) { el.innerHTML='<div class="db-empty"><div class="empty-icon">💰</div><h3>No earnings yet</h3><p>Complete rides to earn.</p></div>'; return; }
+    el.innerHTML = completed.slice().reverse().map(r=>
+      '<div class="db-payout-row">'+
+        '<div><div class="ride-info">'+r.from+' → '+r.to+'</div><div class="ride-date">'+fmtDate(r.date)+'  ·  '+r.passengers+' passenger'+(r.passengers!==1?'s':'')+'</div></div>'+
+        '<div class="earning">+$'+r.earnings+'</div>'+
+      '</div>'
+    ).join('');
+  }
+
+  // ===== RATINGS =====
+  function renderRatings(reviews) {
+    const stars = s => '★'.repeat(s)+'☆'.repeat(5-s);
+    const avg = reviews.length ? (reviews.reduce((s,r)=>s+r.rating,0)/reviews.length).toFixed(1) : null;
+
+    const bigR = document.getElementById('bigRating');
+    const bigS = document.getElementById('bigStars');
+    const rc   = document.getElementById('ratingCount');
+    if(bigR) bigR.textContent = avg||'—';
+    if(bigS) bigS.innerHTML = avg ? '<span style="color:#f59e0b">'+'★'.repeat(Math.round(avg))+'</span><span style="color:var(--dark5)">'+'☆'.repeat(5-Math.round(avg))+'</span>' : '——';
+    if(rc)   rc.textContent = reviews.length+' review'+(reviews.length!==1?'s':'');
+
+    // Breakdown
+    const bd = document.getElementById('ratingBreakdown');
+    if(bd) {
+      bd.innerHTML = [5,4,3,2,1].map(s=>{
+        const cnt = reviews.filter(r=>r.rating===s).length;
+        const pct = reviews.length ? Math.round((cnt/reviews.length)*100) : 0;
+        return '<div class="db-rating-row"><span class="star-label">'+s+'★</span><div class="db-rating-bar-wrap"><div class="db-rating-bar-fill" style="width:'+pct+'%"></div></div><span class="count">'+cnt+'</span></div>';
+      }).join('');
+    }
+
+    // Category ratings
+    const cats = [['Punctuality','⏰',4.9],['Safety','🛡️',4.8],['Friendliness','😊',4.7]];
+    const cr = document.getElementById('categoryRatings');
+    if(cr) cr.innerHTML = cats.map(([name,icon,val])=>
+      '<div style="background:var(--dark3);border-radius:10px;padding:.8rem 1rem;text-align:center">'+
+      '<div style="font-size:1.4rem">'+icon+'</div>'+
+      '<div style="font-size:0.78rem;color:var(--text-muted);margin:.2rem 0">'+name+'</div>'+
+      '<div style="font-size:1rem;font-weight:800;color:var(--white)">'+(reviews.length?val:'—')+'</div>'+
+      '</div>'
+    ).join('');
+  }
+
+  let allReviews = [];
+  function renderReviews(reviews, updateCache) {
+    if (updateCache !== false) allReviews = reviews;
+    const el = document.getElementById('reviewsList');
+    if (!el) return;
+    if (!reviews.length) { el.innerHTML='<div class="db-empty"><div class="empty-icon">⭐</div><h3>No reviews yet</h3><p>Complete rides to receive reviews.</p></div>'; return; }
+    const stars = s => '<span style="color:#f59e0b">'+'★'.repeat(s)+'</span><span style="color:var(--dark5)">'+'☆'.repeat(5-s)+'</span>';
+    el.innerHTML = reviews.map(r=>
+      '<div class="db-review-item">'+
+        '<div class="db-review-header">'+
+          '<div class="db-reviewer">'+
+            '<div class="db-reviewer-avatar">'+r.reviewer.split(' ').map(w=>w[0]).join('')+'</div>'+
+            '<span class="db-reviewer-name">'+r.reviewer+'</span>'+
+          '</div>'+
+          '<div style="display:flex;align-items:center;gap:.5rem">'+stars(r.rating)+'<span class="db-review-date">'+fmtDate(r.date)+'</span></div>'+
+        '</div>'+
+        '<div class="db-review-text">'+r.text+'</div>'+
+      '</div>'
+    ).join('');
+  }
+
+  function filterReviews(rating, btn) {
+    document.querySelectorAll('#section-ratings .db-filter-btn').forEach(b=>b.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+    const filtered = rating==='all' ? allReviews : allReviews.filter(r=>r.rating===rating);
+    const lbl = document.getElementById('reviewCountLabel');
+    if (lbl) lbl.textContent = filtered.length+' review'+(filtered.length!==1?'s':'')+(rating!=='all'?' ('+rating+'★)':'');
+    renderReviews(filtered);
+  }
+
+  // ===== SAVE BIKE =====
+  function saveBike(e) {
+    e.preventDefault();
+    currentUser.bike = {
+      make:document.getElementById('bikeMake').value.trim(),
+      model:document.getElementById('bikeModel').value.trim(),
+      year:document.getElementById('bikeYear').value,
+      colour:document.getElementById('bikeColour').value.trim(),
+      cc:document.getElementById('bikeCC').value,
+      plate:document.getElementById('bikePlate').value.trim(),
+      category:document.getElementById('bikeCategory').value,
+      desc:document.getElementById('bikeDesc').value.trim()
+    };
+    saveUser(currentUser);
+    const msg=document.getElementById('bikeSaveMsg');
+    msg.style.display='inline'; setTimeout(()=>msg.style.display='none',2500);
+    renderBikePreview(currentUser.bike);
+
+    // Update offer dropdown
+    const sel=document.getElementById('offerBike');
+    const b=currentUser.bike;
+    sel.innerHTML='<option value="">-- Select your bike --</option>'+
+      '<option value="'+b.make+' '+b.model+'" selected>'+b.make+' '+b.model+(b.year?' ('+b.year+')':'')+'</option>'+
+      '<option value="Other">Other / Not listed</option>';
+  }
+
+  function renderBikePreview(b) {
+    const card = document.getElementById('bikePreviewCard');
+    const grid = document.getElementById('bikeSpecsGrid');
+    if (!card||!grid) return;
+    const specs = [['Make',b.make],['Model',b.model],['Year',b.year],['Colour',b.colour],['Engine',b.cc?b.cc+'cc':'—'],['Plate',b.plate],['Category',b.category]];
+    grid.innerHTML = specs.filter(s=>s[1]).map(([l,v])=>
+      '<div class="db-bike-spec-item"><div class="spec-label">'+l+'</div><div class="spec-value">'+v+'</div></div>'
+    ).join('');
+    card.style.display = 'block';
+  }
+
+  // ===== AVAILABILITY =====
+  function buildAvailabilityGrid(availability) {
+    const days = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+    const el = document.getElementById('availGrid');
+    el.innerHTML = days.map((d,i)=>
+      '<button type="button" class="db-day-btn '+(availability[i]?'on':'')+'" onclick="toggleDay(this,'+i+')" data-idx="'+i+'">'+d+'</button>'
+    ).join('');
+  }
+
+  function toggleDay(btn, idx) {
+    btn.classList.toggle('on');
+    const avail = currentUser.availability || [true,true,true,true,true,false,false];
+    avail[idx] = !avail[idx];
+    currentUser.availability = avail;
+  }
+
+  function saveAvailability() {
+    saveUser(currentUser);
+    const msg=document.getElementById('availSaveMsg');
+    msg.style.display='block'; setTimeout(()=>msg.style.display='none',2500);
+  }
+
+  function saveServiceArea() {
+    currentUser.serviceCity   = document.getElementById('serviceCity').value.trim();
+    currentUser.serviceRadius = document.getElementById('serviceRadius').value;
+    saveUser(currentUser);
+    const msg=document.getElementById('areaSaveMsg');
+    msg.style.display='inline'; setTimeout(()=>msg.style.display='none',2500);
+  }
+
+  // ===== SAVE PAYOUT =====
+  function savePayoutMethod(e) {
+    e.preventDefault();
+    currentUser.payout = {
+      method:document.getElementById('payoutMethod').value,
+      account:document.getElementById('payoutAccount').value.trim(),
+      freq:document.getElementById('payoutFreq').value
+    };
+    saveUser(currentUser);
+    const msg=document.getElementById('payoutSaveMsg');
+    msg.style.display='inline'; setTimeout(()=>msg.style.display='none',2500);
+  }
+
+  // ===== SAVE PROFILE =====
+  function saveProfile(e) {
+    e.preventDefault();
+    const newPwd=document.getElementById('pfNewPwd').value;
+    const confPwd=document.getElementById('pfConfirmPwd').value;
+    if (newPwd&&newPwd!==confPwd) { alert('Passwords do not match.'); return; }
+    currentUser.firstName = document.getElementById('pfFirst').value.trim();
+    currentUser.lastName  = document.getElementById('pfLast').value.trim();
+    currentUser.email     = document.getElementById('pfEmail').value.trim();
+    currentUser.phone     = document.getElementById('pfPhone').value.trim();
+    currentUser.bio       = document.getElementById('pfBio').value.trim();
+    currentUser.riderExp  = document.getElementById('pfExp').value;
+    currentUser.riderLang = document.getElementById('pfLang').value.trim();
+    if (newPwd) currentUser.password = newPwd;
+    saveUser(currentUser);
+    const msg=document.getElementById('profileSaveMsg');
+    msg.style.display='inline'; setTimeout(()=>msg.style.display='none',3000);
+    init();
+  }
+
+  // ===== NOTIFICATIONS =====
+  function renderNotifications() {
+    const list = currentUser.notifications||[];
+    const el = document.getElementById('notifList');
+    if (!list.length) { el.innerHTML='<div class="db-empty"><div class="empty-icon">🔔</div><h3>All caught up!</h3><p>No notifications right now.</p></div>'; return; }
+    const icons=['🏍️','📬','⭐','💰','🔔','✅','⚠️','👤'];
+    el.innerHTML = list.slice().reverse().map((n,i)=>
+      '<div class="db-notif-item '+(n.read?'':'unread')+'" onclick="readNotif('+n.id+')" style="cursor:pointer" title="'+(n.read?'':'Click to mark as read')+'">'+
+        '<div class="db-notif-icon">'+icons[i%icons.length]+'</div>'+
+        '<div class="db-notif-content"><p>'+n.text+'</p><span class="time">'+n.time+'</span></div>'+
+        (!n.read?'<div class="db-notif-unread-dot"></div>':'')+
+      '</div>'
+    ).join('');
+  }
+
+  function readNotif(id) {
+    const notif = (currentUser.notifications||[]).find(n=>n.id===id);
+    if (!notif || notif.read) return;
+    notif.read = true;
+    saveUser(currentUser);
+    renderNotifications();
+    showNotifBadge();
+  }
+
+  // ===== DOCUMENT UPLOAD =====
+  function handleDocUpload(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    const allowed = ['application/pdf','image/jpeg','image/png','image/jpg'];
+    if (!allowed.includes(file.type)) {
+      document.getElementById('docUploadMsg').textContent = '✗ Please upload a PDF, JPG, or PNG file.';
+      document.getElementById('docUploadMsg').style.color = 'var(--danger)';
+      document.getElementById('docUploadMsg').style.display = 'inline';
+      setTimeout(()=>{ document.getElementById('docUploadMsg').style.display='none'; }, 3000);
+      return;
+    }
+    if (file.size > 10 * 1024 * 1024) {
+      document.getElementById('docUploadMsg').textContent = '✗ File too large. Maximum size is 10MB.';
+      document.getElementById('docUploadMsg').style.color = 'var(--danger)';
+      document.getElementById('docUploadMsg').style.display = 'inline';
+      setTimeout(()=>{ document.getElementById('docUploadMsg').style.display='none'; }, 3000);
+      return;
+    }
+    // In a real app this would upload to server; we simulate success.
+    currentUser.notifications = currentUser.notifications||[];
+    currentUser.notifications.push({ id:Date.now(), text:'Document "'+file.name+'" uploaded successfully and is under review.', time:'Just now', read:false });
+    saveUser(currentUser);
+    renderNotifications();
+    showNotifBadge();
+    const msg = document.getElementById('docUploadMsg');
+    msg.textContent = '✓ "'+file.name+'" uploaded — pending review.';
+    msg.style.color = 'var(--success)';
+    msg.style.display = 'inline';
+    setTimeout(()=>msg.style.display='none', 4000);
+    event.target.value = ''; // reset file input
+  }
+
+  function markAllRead() {
+    (currentUser.notifications||[]).forEach(n=>n.read=true);
+    saveUser(currentUser);
+    document.getElementById('notifBadge').style.display='none';
+    document.getElementById('topNotifDot').style.display='none';
+    renderNotifications();
+    if (!document.getElementById('ridesBadge')) return;
+    // keep rides badge accurate
+    const active = (currentUser.rides||[]).filter(r=>r.status==='upcoming'||r.status==='active');
+    if (active.length>0) { document.getElementById('ridesBadge').textContent=active.length; document.getElementById('ridesBadge').style.display=''; }
+    else document.getElementById('ridesBadge').style.display='none';
+  }
+
+  // ===== REQUEST PAYOUT =====
+  function requestPayout() {
+    const py = currentUser.payout || {};
+    if (!py.account) {
+      alert('Please save a payout account first (Earnings → Payout Method).');
+      showSection('earnings', document.querySelector('[data-section=earnings]'));
+      return;
+    }
+    const completed = (currentUser.rides||[]).filter(r=>r.status==='completed');
+    const gross = completed.reduce((s,r)=>s+(r.earnings||0),0);
+    const net   = +(gross * 0.90).toFixed(2);
+    if (net <= 0) { alert('No earnings available for payout yet.'); return; }
+    currentUser.notifications = currentUser.notifications||[];
+    currentUser.notifications.push({ id:Date.now(), text:'Payout request of $'+net+' submitted to '+py.method+' ('+py.account+'). Processing in 1–3 business days.', time:'Just now', read:false });
+    saveUser(currentUser);
+    renderNotifications();
+    showNotifBadge();
+    alert('✓ Payout of $'+net+' requested to '+py.method+'!\nYou will be notified once processed.');
+  }
+
+  // ===== ONLINE / OFFLINE TOGGLE =====
+  function toggleOnlineStatus() {
+    currentUser.isOnline = !currentUser.isOnline;
+    saveUser(currentUser);
+    renderStatusToggle();
+    const status = currentUser.isOnline ? 'Online' : 'Offline';
+    currentUser.notifications = currentUser.notifications || [];
+    currentUser.notifications.push({
+      id: Date.now(),
+      text: 'Your status changed to ' + status + '. Passengers can ' + (currentUser.isOnline ? 'now' : 'no longer') + ' see you.',
+      time: 'Just now',
+      read: false
+    });
+    saveUser(currentUser);
+    renderNotifications();
+    showNotifBadge();
+  }
+
+  function renderStatusToggle() {
+    const online = !!currentUser.isOnline;
+    const topBtn      = document.getElementById('statusToggleBtn');
+    const topLabel    = document.getElementById('statusToggleLabel');
+    const bar         = document.getElementById('riderStatusBar');
+    const dot         = document.getElementById('statusDot');
+    const barLabel    = document.getElementById('statusBarLabel');
+    const barBtn      = document.getElementById('statusBarBtn');
+    const barBtnLabel = document.getElementById('statusBarBtnLabel');
+
+    if (online) {
+      topBtn.className      = 'db-online-toggle online';
+      topLabel.textContent  = 'Online';
+      bar.className         = 'db-status-bar online';
+      dot.className         = 'db-status-dot online';
+      barLabel.innerHTML    = 'You are currently <strong style="color:var(--success)">Online</strong> — passengers can find and book your rides';
+      barBtn.className      = 'db-online-toggle online';
+      barBtnLabel.textContent = 'Go Offline';
+    } else {
+      topBtn.className      = 'db-online-toggle offline';
+      topLabel.textContent  = 'Offline';
+      bar.className         = 'db-status-bar offline';
+      dot.className         = 'db-status-dot offline';
+      barLabel.innerHTML    = 'You are currently <strong style="color:var(--text-muted)">Offline</strong> — passengers cannot see you';
+      barBtn.className      = 'db-online-toggle offline';
+      barBtnLabel.textContent = 'Go Online';
+    }
+  }
+
+  // ===== LOGOUT =====
+  function doLogout() {
+    // Go offline when logging out
+    currentUser.isOnline = false;
+    saveUser(currentUser);
+    localStorage.removeItem('mbCurrentUser');
+    window.location.href = 'index.html';
+  }
+
+  // ===== NAV =====
+  const titles = {overview:'Dashboard',offer:'Offer a Ride',rides:'My Rides',earnings:'Earnings',mybike:'My Bike',ratings:'Ratings & Reviews',profile:'My Profile',notifications:'Notifications'};
+
+  function showSection(id, btn) {
+    document.querySelectorAll('.db-section').forEach(s=>s.classList.remove('active'));
+    document.querySelectorAll('.db-nav-item').forEach(b=>b.classList.remove('active'));
+    document.getElementById('section-'+id).classList.add('active');
+    if (btn) btn.classList.add('active');
+    document.getElementById('pageTitle').textContent = titles[id]||'Dashboard';
+    if (window.innerWidth<=768) closeSidebar();
+  }
+
+  function toggleSidebar() {
+    const sidebar = document.getElementById('dbSidebar');
+    const backdrop = document.getElementById('dbBackdrop');
+    const isOpen = sidebar.classList.toggle('open');
+    if (backdrop) backdrop.classList.toggle('show', isOpen);
+    document.body.style.overflow = isOpen ? 'hidden' : '';
+  }
+  function closeSidebar() {
+    document.getElementById('dbSidebar').classList.remove('open');
+    const backdrop = document.getElementById('dbBackdrop');
+    if (backdrop) backdrop.classList.remove('show');
+    document.body.style.overflow = '';
+  }
+
+  // ===== RUN =====
+  init();
+  </script>
+<div class="db-sidebar-backdrop" id="dbBackdrop" onclick="closeSidebar()"></div>
+</body>
+</html>

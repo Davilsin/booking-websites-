@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MotoBook – Home</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ====== NAVBAR ====== -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-brand">
+        <span class="brand-icon">🏍️</span>
+        <span class="brand-text">MotoBook</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html" data-page="home">Home</a></li>
+        <li><a href="fleet.html" data-page="fleet">Our Fleet</a></li>
+        <li><a href="booking.html" data-page="booking">Book Now</a></li>
+        <li><a href="contact.html" data-page="contact">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="#" class="btn-ghost" onclick="openSignIn();return false;">Sign In</a>
+        <a href="#" class="btn-primary btn-sm" onclick="openGetStarted();return false;">Get Started</a>
+      </div>
+      <button class="nav-hamburger" id="navHamburger" onclick="toggleMobileNav()" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="mobile-nav" id="mobileNav">
+      <ul class="mobile-nav-links">
+        <li><a href="index.html">🏠 Home</a></li>
+        <li><a href="fleet.html">🏍️ Our Fleet</a></li>
+        <li><a href="booking.html">📅 Book Now</a></li>
+        <li><a href="contact.html">📞 Contact</a></li>
+      </ul>
+      <div class="mobile-nav-actions">
+        <a href="#" class="mobile-nav-signin" onclick="openSignIn();closeMobileNav();return false;">Sign In</a>
+        <a href="#" class="btn-primary btn-sm" onclick="openGetStarted();closeMobileNav();return false;">Get Started</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ====== HERO ====== -->
+  <section class="hero" id="home">
+    <div class="hero-bg-overlay"></div>
+    <div class="hero-container">
+
+      <div class="hero-badge">
+        <span class="badge-dot"></span>
+        Now available in 20+ cities
+      </div>
+
+      <h1 class="hero-title">
+        Your Journey,<br/>
+        <span class="hero-title-accent">Your Way.</span>
+      </h1>
+
+      <p class="hero-subtitle">
+        Whether you're a rider looking to explore the open road or a passenger<br class="desktop-br"/>
+        seeking a fast, affordable ride — MotoBook connects you instantly.
+      </p>
+
+      <div class="hero-cta-group">
+        <a href="fleet.html" class="cta-card cta-rider">
+          <div class="cta-icon">🏍️</div>
+          <div class="cta-text">
+            <strong>I'm a Rider</strong>
+            <span>Rent a premium bike</span>
+          </div>
+          <span class="cta-arrow">→</span>
+        </a>
+        <a href="booking.html" class="cta-card cta-passenger">
+          <div class="cta-icon">🪑</div>
+          <div class="cta-text">
+            <strong>I'm a Passenger</strong>
+            <span>Book a safe ride</span>
+          </div>
+          <span class="cta-arrow">→</span>
+        </a>
+      </div>
+
+      <div class="hero-trust">
+        <div class="trust-avatars">
+          <img src="https://i.pravatar.cc/36?img=1" alt="user" />
+          <img src="https://i.pravatar.cc/36?img=2" alt="user" />
+          <img src="https://i.pravatar.cc/36?img=3" alt="user" />
+          <img src="https://i.pravatar.cc/36?img=4" alt="user" />
+        </div>
+        <span>Trusted by <strong>50,000+</strong> users worldwide</span>
+      </div>
+
+    </div>
+
+    <div class="hero-visual">
+      <div class="hero-img-wrap">
+        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=900&q=80" alt="motorbike" />
+      </div>
+      <div class="floating-card card-top">
+        <span class="fc-icon">⭐</span>
+        <div>
+          <strong>4.9 Rating</strong>
+          <p>12,400+ reviews</p>
+        </div>
+      </div>
+      <div class="floating-card card-bottom">
+        <span class="fc-icon">✅</span>
+        <div>
+          <strong>Booking Confirmed!</strong>
+          <p>Yamaha MT-07 · 3 days</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== STATS BAR ====== -->
+  <div class="stats-bar">
+    <div class="stat-item">
+      <span class="stat-num">50K+</span>
+      <span class="stat-label">Happy Users</span>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-item">
+      <span class="stat-num">200K+</span>
+      <span class="stat-label">Trips Completed</span>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-item">
+      <span class="stat-num">20+</span>
+      <span class="stat-label">Cities Covered</span>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-item">
+      <span class="stat-num">4.9★</span>
+      <span class="stat-label">Average Rating</span>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-item">
+      <span class="stat-num">300+</span>
+      <span class="stat-label">Verified Bikes</span>
+    </div>
+  </div>
+
+  <!-- ====== HOW IT WORKS ====== -->
+  <section class="section" id="how-it-works">
+    <div class="section-header">
+      <div class="section-tag">Simple Process</div>
+      <h2 class="section-title">How MotoBook Works</h2>
+      <p class="section-sub">Getting started takes less than 2 minutes — for everyone on the road.</p>
+    </div>
+
+    <div class="hiw-tabs">
+      <button class="hiw-tab active" onclick="switchTab('rider')">🏍️ For Riders</button>
+      <button class="hiw-tab" onclick="switchTab('passenger')">🪑 For Passengers</button>
+    </div>
+
+    <div class="hiw-content" id="tab-rider">
+      <div class="hiw-steps">
+        <div class="hiw-step">
+          <div class="step-num">01</div>
+          <div class="step-icon">📋</div>
+          <h4>Create Your Profile</h4>
+          <p>Sign up, verify your license, and set up your rider account in minutes.</p>
+        </div>
+        <div class="hiw-connector"></div>
+        <div class="hiw-step">
+          <div class="step-num">02</div>
+          <div class="step-icon">📅</div>
+          <h4>Choose Your Dates</h4>
+          <p>Browse the fleet, pick your bike, and select your pickup date and location.</p>
+        </div>
+        <div class="hiw-connector"></div>
+        <div class="hiw-step">
+          <div class="step-num">03</div>
+          <div class="step-icon">💳</div>
+          <h4>Pay Securely</h4>
+          <p>Confirm with a secure payment and receive instant booking confirmation.</p>
+        </div>
+        <div class="hiw-connector"></div>
+        <div class="hiw-step">
+          <div class="step-num">04</div>
+          <div class="step-icon">🚀</div>
+          <h4>Ride & Enjoy</h4>
+          <p>Pick up your bike and hit the open road with complete confidence.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="hiw-content hidden" id="tab-passenger">
+      <div class="hiw-steps">
+        <div class="hiw-step">
+          <div class="step-num">01</div>
+          <div class="step-icon">📍</div>
+          <h4>Set Your Location</h4>
+          <p>Enter your pickup point and destination. We'll find available riders near you instantly.</p>
+        </div>
+        <div class="hiw-connector"></div>
+        <div class="hiw-step">
+          <div class="step-num">02</div>
+          <div class="step-icon">👤</div>
+          <h4>Choose a Rider</h4>
+          <p>Browse verified riders with ratings, experience level, and bike type.</p>
+        </div>
+        <div class="hiw-connector"></div>
+        <div class="hiw-step">
+          <div class="step-num">03</div>
+          <div class="step-icon">✅</div>
+          <h4>Confirm & Book</h4>
+          <p>Lock in your booking and get a live tracking link once confirmed.</p>
+        </div>
+        <div class="hiw-connector"></div>
+        <div class="hiw-step">
+          <div class="step-num">04</div>
+          <div class="step-icon">🛡️</div>
+          <h4>Ride Safely</h4>
+          <p>All rides are insured and tracked. Rate your experience on arrival.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== WHY US ====== -->
+  <section class="section section-alt" id="why-us">
+    <div class="section-header">
+      <div class="section-tag">Our Advantages</div>
+      <h2 class="section-title">Why Thousands Choose MotoBook</h2>
+      <p class="section-sub">Built from the ground up for safety, convenience, and an unmatched experience.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon-wrap" style="background:rgba(232,70,10,0.12)">
+          <span>🛡️</span>
+        </div>
+        <h4>Fully Insured Rides</h4>
+        <p>Every booking is backed by comprehensive insurance for both riders and passengers.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon-wrap" style="background:rgba(59,130,246,0.12)">
+          <span>⚡</span>
+        </div>
+        <h4>Instant Confirmation</h4>
+        <p>Book in under 2 minutes and receive your confirmed booking straight to your inbox.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon-wrap" style="background:rgba(16,185,129,0.12)">
+          <span>🔍</span>
+        </div>
+        <h4>Verified Bikes & Riders</h4>
+        <p>All vehicles are inspected and all riders are background-checked and license-verified.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon-wrap" style="background:rgba(168,85,247,0.12)">
+          <span>📍</span>
+        </div>
+        <h4>Live GPS Tracking</h4>
+        <p>Track your ride or rental in real time. Share your live location with loved ones.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon-wrap" style="background:rgba(245,158,11,0.12)">
+          <span>💸</span>
+        </div>
+        <h4>Transparent Pricing</h4>
+        <p>No hidden fees. See the full price before you book — what you see is what you pay.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon-wrap" style="background:rgba(239,68,68,0.12)">
+          <span>📞</span>
+        </div>
+        <h4>24/7 Support</h4>
+        <p>Our team is always on standby to assist before, during, and after your ride.</p>
+      </div>
+    </div>
+  </section>
+    <div class="section-header">
+      <div class="section-tag">Our Fleet</div>
+      <h2 class="section-title">Choose Your Ride</h2>
+      <p class="section-sub">From city commuters to adventure tourers — the perfect bike for every road.</p>
+    </div>
+    <div class="bikes-grid">
+
+      <div class="bike-card" data-bike="Honda CB500F" data-price="45">
+        <div class="bike-img bike-img-1">
+          <span class="bike-badge-overlay">Most Popular</span>
+        </div>
+        <div class="bike-info">
+          <div class="bike-tags">
+            <span class="tag">Naked Sport</span>
+            <span class="tag">Beginner</span>
+          </div>
+          <h3>Honda CB500F</h3>
+          <p>471cc · Smooth power delivery, perfect for city and highway riding.</p>
+          <div class="bike-meta">
+            <span class="badge-avail">● Available</span>
+            <span class="price">$45 <small>/ day</small></span>
+          </div>
+          <button class="btn-select" onclick="selectBike('Honda CB500F', 45)">Book This Bike →</button>
+        </div>
+      </div>
+
+      <div class="bike-card" data-bike="Yamaha MT-07" data-price="70">
+        <div class="bike-img bike-img-2"></div>
+        <div class="bike-info">
+          <div class="bike-tags">
+            <span class="tag">Hyper Naked</span>
+            <span class="tag">Intermediate</span>
+          </div>
+          <h3>Yamaha MT-07</h3>
+          <p>689cc · Aggressive styling with a thrilling torque experience.</p>
+          <div class="bike-meta">
+            <span class="badge-avail">● Available</span>
+            <span class="price">$70 <small>/ day</small></span>
+          </div>
+          <button class="btn-select" onclick="selectBike('Yamaha MT-07', 70)">Book This Bike →</button>
+        </div>
+      </div>
+
+      <div class="bike-card" data-bike="Kawasaki Z900" data-price="90">
+        <div class="bike-img bike-img-3"></div>
+        <div class="bike-info">
+          <div class="bike-tags">
+            <span class="tag">Super Naked</span>
+            <span class="tag">Advanced</span>
+          </div>
+          <h3>Kawasaki Z900</h3>
+          <p>948cc · High-performance street machine for the experienced rider.</p>
+          <div class="bike-meta">
+            <span class="badge-avail">● Available</span>
+            <span class="price">$90 <small>/ day</small></span>
+          </div>
+          <button class="btn-select" onclick="selectBike('Kawasaki Z900', 90)">Book This Bike →</button>
+        </div>
+      </div>
+
+      <div class="bike-card" data-bike="BMW R1250GS" data-price="120">
+        <div class="bike-img bike-img-4">
+          <span class="bike-badge-overlay" style="background:rgba(168,85,247,0.85)">Premium</span>
+        </div>
+        <div class="bike-info">
+          <div class="bike-tags">
+            <span class="tag">Adventure</span>
+            <span class="tag">All Terrain</span>
+          </div>
+          <h3>BMW R1250GS</h3>
+          <p>1254cc · The ultimate adventure tourer built for any terrain.</p>
+          <div class="bike-meta">
+            <span class="badge-avail">● Available</span>
+            <span class="price">$120 <small>/ day</small></span>
+          </div>
+          <button class="btn-select" onclick="selectBike('BMW R1250GS', 120)">Book This Bike →</button>
+        </div>
+      </div>
+
+      <div class="bike-card bike-card-unavail" data-bike="Ducati Monster 937" data-price="110">
+        <div class="bike-img bike-img-5"></div>
+        <div class="bike-info">
+          <div class="bike-tags">
+            <span class="tag">Naked</span>
+            <span class="tag">Sporty</span>
+          </div>
+          <h3>Ducati Monster 937</h3>
+          <p>937cc · Iconic Italian design with razor-sharp performance.</p>
+          <div class="bike-meta">
+            <span class="badge-busy">● Booked</span>
+            <span class="price">$110 <small>/ day</small></span>
+          </div>
+          <button class="btn-select btn-disabled" disabled>Currently Unavailable</button>
+        </div>
+      </div>
+
+      <div class="bike-card" data-bike="Royal Enfield Meteor 350" data-price="35">
+        <div class="bike-img bike-img-6">
+          <span class="bike-badge-overlay" style="background:rgba(245,158,11,0.85)">Best Value</span>
+        </div>
+        <div class="bike-info">
+          <div class="bike-tags">
+            <span class="tag">Cruiser</span>
+            <span class="tag">Classic</span>
+          </div>
+          <h3>Royal Enfield Meteor 350</h3>
+          <p>349cc · Timeless cruiser style for relaxed, comfortable touring.</p>
+          <div class="bike-meta">
+            <span class="badge-avail">● Available</span>
+            <span class="price">$35 <small>/ day</small></span>
+          </div>
+          <button class="btn-select" onclick="selectBike('Royal Enfield Meteor 350', 35)">Book This Bike →</button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ====== TESTIMONIALS ====== -->
+  <section class="section section-alt" id="testimonials">
+    <div class="section-header">
+      <div class="section-tag">Testimonials</div>
+      <h2 class="section-title">What Our Community Says</h2>
+      <p class="section-sub">Real stories from real riders and passengers who trust MotoBook every day.</p>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p>"MotoBook made my weekend trip unforgettable. The Yamaha MT-07 was in perfect condition and the booking was seamless."</p>
+        <div class="testi-author">
+          <img src="https://i.pravatar.cc/44?img=11" alt="James R." />
+          <div><strong>James R.</strong><span>Rider · New York</span></div>
+        </div>
+      </div>
+      <div class="testi-card testi-featured">
+        <div class="testi-stars">★★★★★</div>
+        <p>"As a daily commuter, I use MotoBook at least 4 times a week. The riders are professional, polite, and always on time!"</p>
+        <div class="testi-author">
+          <img src="https://i.pravatar.cc/44?img=5" alt="Priya M." />
+          <div><strong>Priya M.</strong><span>Passenger · Mumbai</span></div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p>"The BMW R1250GS was exactly as described. Clean, powerful, and customer support resolved a small issue within minutes."</p>
+        <div class="testi-author">
+          <img src="https://i.pravatar.cc/44?img=15" alt="Carlos T." />
+          <div><strong>Carlos T.</strong><span>Rider · Barcelona</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== CTA BANNER ====== -->
+  <section class="cta-banner">
+    <div class="cta-banner-content">
+      <h2>Ready to Hit the Road?</h2>
+      <p>Join over 50,000 riders and passengers who trust MotoBook for every journey.</p>
+      <div class="cta-banner-btns">
+        <a href="booking.html" class="btn-primary">Book Your Ride Now</a>
+        <a href="fleet.html" class="btn-outline">Browse Our Fleet</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== BOOKING FORM ====== -->
+  <section class="section" id="booking">
+    <div class="section-header">
+      <div class="section-tag">Reservations</div>
+      <h2 class="section-title">Book Your Ride</h2>
+      <p class="section-sub">Fill in your details and get confirmed in under 2 minutes.</p>
+    </div>
+
+    <div class="booking-wrapper">
+      <form class="booking-form" id="bookingForm" onsubmit="submitBooking(event)">
+
+        <div class="form-section-title">Personal Details</div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="fullName">Full Name</label>
+            <input type="text" id="fullName" placeholder="e.g. John Smith" required />
+          </div>
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" placeholder="john@example.com" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="phone">Phone Number</label>
+          <input type="tel" id="phone" placeholder="+1 555 000 0000" required />
+        </div>
+
+        <div class="form-divider"></div>
+        <div class="form-section-title">Ride Details</div>
+
+        <div class="form-group">
+          <label for="bikeSelect">Select Motorbike</label>
+          <select id="bikeSelect" required onchange="updateBikeFromForm()">
+            <option value="" disabled selected>-- Choose a bike --</option>
+            <option value="Honda CB500F|45">Honda CB500F – $45/day</option>
+            <option value="Yamaha MT-07|70">Yamaha MT-07 – $70/day</option>
+            <option value="Kawasaki Z900|90">Kawasaki Z900 – $90/day</option>
+            <option value="BMW R1250GS|120">BMW R1250GS – $120/day</option>
+            <option value="Royal Enfield Meteor 350|35">Royal Enfield Meteor 350 – $35/day</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="pickupDate">Pick-up Date</label>
+            <input type="date" id="pickupDate" required onchange="calculateTotal()" />
+          </div>
+          <div class="form-group">
+            <label for="returnDate">Return Date</label>
+            <input type="date" id="returnDate" required onchange="calculateTotal()" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="pickupLocation">Pick-up Location</label>
+          <select id="pickupLocation" required>
+            <option value="" disabled selected>-- Choose location --</option>
+            <option value="Downtown Depot">Downtown Depot</option>
+            <option value="Airport Branch">Airport Branch</option>
+            <option value="North Station">North Station</option>
+            <option value="South Hub">South Hub</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="notes">Additional Notes <span style="font-weight:400;text-transform:none;">(optional)</span></label>
+          <textarea id="notes" rows="3" placeholder="Any special requests or requirements..."></textarea>
+        </div>
+
+        <div class="summary-box" id="summaryBox" style="display:none;">
+          <h4>📋 Booking Summary</h4>
+          <div class="summary-row"><span>Bike</span><span id="sumBike">—</span></div>
+          <div class="summary-row"><span>Duration</span><span id="sumDays">—</span></div>
+          <div class="summary-row"><span>Daily Rate</span><span id="sumRate">—</span></div>
+          <div class="summary-row total-row"><span>Total Estimated</span><span id="sumTotal">—</span></div>
+        </div>
+
+        <button type="submit" class="btn-primary btn-full">Confirm Booking →</button>
+        <p class="form-note">🔒 Secure booking. No credit card stored. Free cancellation up to 24hrs before.</p>
+      </form>
+    </div>
+  </section>
+
+  <!-- ====== CONFIRMATION MODAL ====== -->
+  <div class="modal-overlay" id="modalOverlay" style="display:none;">
+    <div class="modal">
+      <div class="modal-icon">✅</div>
+      <h2>Booking Confirmed!</h2>
+      <p id="modalMessage"></p>
+      <p class="modal-sub">A confirmation email has been sent. See you on the road!</p>
+      <button class="btn-primary btn-full" onclick="closeModal()">Back to Home</button>
+    </div>
+  </div>
+
+  <!-- ====== CONTACT ====== -->
+  <section class="section" id="contact">
+    <div class="section-header">
+      <div class="section-tag">Get In Touch</div>
+      <h2 class="section-title">We're Here For You</h2>
+      <p class="section-sub">Questions, concerns, or feedback? Our team is always ready to help.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-card">
+        <div class="contact-icon">📍</div>
+        <h4>Address</h4>
+        <p>123 Ride Street<br/>Motor City, MC 45678</p>
+      </div>
+      <div class="contact-card">
+        <div class="contact-icon">📞</div>
+        <h4>Phone</h4>
+        <p>+1 (555) 123-4567<br/>Mon–Sat, 8am–8pm</p>
+      </div>
+      <div class="contact-card">
+        <div class="contact-icon">✉️</div>
+        <h4>Email</h4>
+        <p>hello@motobook.com<br/>Reply within 1 hour</p>
+      </div>
+      <div class="contact-card">
+        <div class="contact-icon">💬</div>
+        <h4>Live Chat</h4>
+        <p>Available 24/7 on<br/>our app & website</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== FOOTER ====== -->
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-logo">🏍️ MotoBook</div>
+        <p>The smarter way to connect riders and passengers. Safe, fast, and always available.</p>
+        <div class="footer-social">
+          <a href="#">🐦</a>
+          <a href="#">📘</a>
+          <a href="#">📸</a>
+          <a href="#">▶️</a>
+        </div>
+      </div>
+      <div class="footer-links-group">
+        <h5>Company</h5>
+        <ul>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Press</a></li>
+          <li><a href="#">Blog</a></li>
+        </ul>
+      </div>
+      <div class="footer-links-group">
+        <h5>Services</h5>
+        <ul>
+          <li><a href="#">Bike Rentals</a></li>
+          <li><a href="#">Passenger Rides</a></li>
+          <li><a href="#">Corporate Plans</a></li>
+          <li><a href="#">Partner With Us</a></li>
+        </ul>
+      </div>
+      <div class="footer-links-group">
+        <h5>Support</h5>
+        <ul>
+          <li><a href="#">Help Center</a></li>
+          <li><a href="#">Safety</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 MotoBook Inc. All rights reserved. Ride responsibly.</p>
+      <p>Made with ❤️ for the riding community by David Macharia .</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
